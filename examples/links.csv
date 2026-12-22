@@ -1,0 +1,9 @@
+from;to;fromIf;toIf;speed;vlan
+Internet;FW-01;;wan1;1G;
+FW-01;SW-Core;internal1;1;1G;
+SW-Core;SW-Piano1;23;24;10G;trunk
+SW-Core;SW-Piano2;24;24;10G;trunk
+SW-Core;NAS;10;eth0;1G;1
+SW-Piano1;AP-01;5;eth0;1G;10
+SW-Piano2;AP-02;5;eth0;1G;10
+SW-Piano1;PC-Amministrazione;12;;1G;20

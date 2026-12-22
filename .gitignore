@@ -1,0 +1,8 @@
+build*/
+.cache/
+CMakeLists.txt.user*
+.vscode/
+.idea/
+*.swp
+.DS_Store
+tests/downloads/

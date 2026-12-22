@@ -1,0 +1,228 @@
+{
+ "format": "netdraft",
+ "version": 2,
+ "title": "Sede Milano e filiale",
+ "pages": [
+  {
+   "id": "bg",
+   "name": "Cornice",
+   "background": true,
+   "setup": {
+    "paper": "A4",
+    "landscape": true
+   },
+   "nodes": [],
+   "links": [],
+   "annotations": [
+    {
+     "id": "t1",
+     "kind": "text",
+     "x": 760,
+     "y": 700,
+     "w": 330,
+     "h": 60,
+     "text": "NetDraft - Rete sede Milano\nRev. 3 - 17/12/2026",
+     "z": 1
+    },
+    {
+     "id": "c1",
+     "kind": "container",
+     "x": 30,
+     "y": 30,
+     "w": 1063,
+     "h": 734,
+     "text": "Schema logico",
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "name": "Sede",
+   "backgroundPage": "bg",
+   "setup": {
+    "paper": "A4",
+    "landscape": true
+   },
+   "layers": [
+    {
+     "id": "L1",
+     "name": "Rete",
+     "visible": true,
+     "locked": false,
+     "printable": true
+    },
+    {
+     "id": "L2",
+     "name": "Client",
+     "visible": true,
+     "locked": true,
+     "printable": false
+    }
+   ],
+   "nodes": [
+    {
+     "id": "inet",
+     "stencil": "generic/cloud",
+     "label": "Internet",
+     "x": 560,
+     "y": 170,
+     "w": 64,
+     "h": 64,
+     "properties": {}
+    },
+    {
+     "id": "fw1",
+     "stencil": "generic/firewall",
+     "label": "FW1",
+     "x": 560,
+     "y": 300,
+     "w": 64,
+     "h": 64,
+     "properties": {
+      "vendor": "Fortinet",
+      "mgmtIp": "10.0.0.1"
+     },
+     "notes": [
+      {
+       "title": "Configuration",
+       "body": "config system interface\n    edit \"wan1\"\n        set mode dhcp\n    next\n    edit \"internal\"\n        set ip 10.0.0.1 255.255.255.0\n    next\nend"
+      },
+      {
+       "title": "Inventory",
+       "body": "Serial: (to fill in)\nRack: A, U12\nSupport contract: (to fill in)"
+      }
+     ]
+    },
+    {
+     "id": "sw1",
+     "stencil": "generic/switch",
+     "label": "SW-Core",
+     "x": 550,
+     "y": 440,
+     "w": 80,
+     "h": 46,
+     "properties": {
+      "vendor": "MikroTik"
+     }
+    },
+    {
+     "id": "ap1",
+     "stencil": "generic/access-point",
+     "label": "AP-1",
+     "x": 360,
+     "y": 570,
+     "w": 64,
+     "h": 64,
+     "properties": {}
+    },
+    {
+     "id": "srv1",
+     "stencil": "generic/server",
+     "label": "NAS",
+     "x": 560,
+     "y": 570,
+     "w": 64,
+     "h": 64,
+     "properties": {},
+     "layer": "L2"
+    },
+    {
+     "id": "pc1",
+     "stencil": "generic/pc",
+     "label": "PC-01",
+     "x": 760,
+     "y": 570,
+     "w": 64,
+     "h": 64,
+     "properties": {},
+     "layer": "L2"
+    }
+   ],
+   "links": [
+    {
+     "id": "l1",
+     "from": "inet",
+     "fromPort": 2,
+     "to": "fw1",
+     "toPort": 0,
+     "label": "WAN",
+     "properties": {}
+    },
+    {
+     "id": "l2",
+     "from": "fw1",
+     "fromPort": 2,
+     "to": "sw1",
+     "toPort": 0,
+     "label": "",
+     "properties": {}
+    },
+    {
+     "id": "l3",
+     "from": "sw1",
+     "fromPort": 3,
+     "to": "ap1",
+     "toPort": 0,
+     "label": "VLAN 20",
+     "properties": {}
+    },
+    {
+     "id": "l4",
+     "from": "sw1",
+     "fromPort": 2,
+     "to": "srv1",
+     "toPort": 0,
+     "label": "",
+     "properties": {}
+    },
+    {
+     "id": "l5",
+     "from": "sw1",
+     "fromPort": 1,
+     "to": "pc1",
+     "toPort": 0,
+     "label": "",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Filiale Roma",
+   "setup": {
+    "paper": "fit",
+    "landscape": true
+   },
+   "nodes": [
+    {
+     "id": "r1",
+     "stencil": "generic/router",
+     "label": "R-Roma",
+     "x": 100,
+     "y": 100,
+     "w": 64,
+     "h": 64,
+     "properties": {}
+    },
+    {
+     "id": "s1",
+     "stencil": "generic/switch",
+     "label": "SW-Roma",
+     "x": 100,
+     "y": 260,
+     "w": 64,
+     "h": 64,
+     "properties": {}
+    }
+   ],
+   "links": [
+    {
+     "id": "k1",
+     "from": "r1",
+     "to": "s1"
+    }
+   ]
+  }
+ ]
+}

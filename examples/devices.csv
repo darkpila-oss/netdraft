@@ -1,0 +1,10 @@
+nome;tipo;hostname;vendor;modello;ip;rack
+Internet;cloud;;;;;
+FW-01;firewall;fw01.milano;Fortinet;FortiGate 60F;10.0.0.1;A1
+SW-Core;switch;sw-core;HPE Aruba;2930F;10.0.0.2;A1
+SW-Piano1;switch;sw-p1;HPE Aruba;2530;10.0.0.3;B2
+SW-Piano2;switch;sw-p2;HPE Aruba;2530;10.0.0.4;C2
+AP-01;access point;ap01;Aruba;AP-505;10.0.10.11;
+AP-02;access point;ap02;Aruba;AP-505;10.0.10.12;
+NAS;server;nas01;Synology;DS920+;10.0.0.20;A1
+PC-Amministrazione;pc;;;;;

@@ -1,0 +1,456 @@
+{
+ "format": "netdraft",
+ "version": 2,
+ "title": "Rete aziendale",
+ "nodes": [
+  {
+   "id": "inet",
+   "stencil": "generic/internet",
+   "label": "Internet",
+   "x": 630,
+   "y": 0,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "ont",
+   "stencil": "generic/ont",
+   "label": "ONT fibra",
+   "x": 626,
+   "y": 120,
+   "w": 72,
+   "h": 46,
+   "properties": {}
+  },
+  {
+   "id": "lte",
+   "stencil": "generic/mobile-router",
+   "label": "Backup 4G",
+   "x": 840,
+   "y": 120,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "fw",
+   "stencil": "generic/ngfw",
+   "label": "Firewall",
+   "x": 630,
+   "y": 220,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "core",
+   "stencil": "generic/core-switch",
+   "label": "Core",
+   "x": 626,
+   "y": 340,
+   "w": 72,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "swsrv",
+   "stencil": "generic/switch",
+   "label": "SW-Server",
+   "x": 220,
+   "y": 480,
+   "w": 80,
+   "h": 46,
+   "properties": {}
+  },
+  {
+   "id": "sw1",
+   "stencil": "generic/switch",
+   "label": "SW-Piano 1",
+   "x": 622,
+   "y": 480,
+   "w": 80,
+   "h": 46,
+   "properties": {}
+  },
+  {
+   "id": "sw2",
+   "stencil": "generic/switch",
+   "label": "SW-Piano 2",
+   "x": 934,
+   "y": 480,
+   "w": 80,
+   "h": 46,
+   "properties": {}
+  },
+  {
+   "id": "pbx",
+   "stencil": "generic/pbx",
+   "label": "Centralino",
+   "x": 960,
+   "y": 330,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "wlc",
+   "stencil": "generic/wireless-controller",
+   "label": "Controller Wi-Fi",
+   "x": 1120,
+   "y": 340,
+   "w": 80,
+   "h": 46,
+   "properties": {}
+  },
+  {
+   "id": "s0",
+   "stencil": "generic/web-server",
+   "label": "Web",
+   "x": 20,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "s1",
+   "stencil": "generic/database-server",
+   "label": "Database",
+   "x": 120,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "s2",
+   "stencil": "generic/file-server",
+   "label": "File",
+   "x": 220,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "s3",
+   "stencil": "generic/directory-server",
+   "label": "AD / LDAP",
+   "x": 320,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "s4",
+   "stencil": "generic/hypervisor",
+   "label": "Virtualizzazione",
+   "x": 420,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "nas",
+   "stencil": "generic/storage",
+   "label": "NAS backup",
+   "x": 420,
+   "y": 760,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "c0",
+   "stencil": "generic/pc",
+   "label": "PC",
+   "x": 560,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "c1",
+   "stencil": "generic/ip-phone",
+   "label": "Telefono",
+   "x": 650,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "c2",
+   "stencil": "generic/mfp",
+   "label": "Stampante",
+   "x": 740,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "d0",
+   "stencil": "generic/access-point",
+   "label": "AP piano 2",
+   "x": 880,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "d1",
+   "stencil": "generic/ip-camera",
+   "label": "Telecamera",
+   "x": 980,
+   "y": 620,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "d2",
+   "stencil": "generic/nvr",
+   "label": "NVR",
+   "x": 1080,
+   "y": 620,
+   "w": 80,
+   "h": 40,
+   "properties": {}
+  },
+  {
+   "id": "lap",
+   "stencil": "generic/laptop",
+   "label": "Portatile",
+   "x": 840,
+   "y": 760,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  },
+  {
+   "id": "tel",
+   "stencil": "generic/smartphone",
+   "label": "Smartphone",
+   "x": 940,
+   "y": 760,
+   "w": 64,
+   "h": 64,
+   "properties": {}
+  }
+ ],
+ "links": [
+  {
+   "id": "l1",
+   "from": "swsrv",
+   "fromPort": 2,
+   "to": "s0",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l2",
+   "from": "swsrv",
+   "fromPort": 2,
+   "to": "s1",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l3",
+   "from": "swsrv",
+   "fromPort": 2,
+   "to": "s2",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l4",
+   "from": "swsrv",
+   "fromPort": 2,
+   "to": "s3",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l5",
+   "from": "swsrv",
+   "fromPort": 2,
+   "to": "s4",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l6",
+   "from": "s4",
+   "fromPort": 2,
+   "to": "nas",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l7",
+   "from": "sw1",
+   "fromPort": 2,
+   "to": "c0",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l8",
+   "from": "sw1",
+   "fromPort": 2,
+   "to": "c1",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l9",
+   "from": "sw1",
+   "fromPort": 2,
+   "to": "c2",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l10",
+   "from": "sw2",
+   "fromPort": 2,
+   "to": "d0",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l11",
+   "from": "sw2",
+   "fromPort": 2,
+   "to": "d1",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l12",
+   "from": "sw2",
+   "fromPort": 2,
+   "to": "d2",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "w1",
+   "from": "d0",
+   "fromPort": 2,
+   "to": "lap",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "w2",
+   "from": "d0",
+   "fromPort": 2,
+   "to": "tel",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l15",
+   "from": "inet",
+   "fromPort": 2,
+   "to": "ont",
+   "toPort": 0,
+   "label": "WAN",
+   "properties": {}
+  },
+  {
+   "id": "l16",
+   "from": "ont",
+   "fromPort": 2,
+   "to": "fw",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l17",
+   "from": "lte",
+   "fromPort": 2,
+   "to": "fw",
+   "toPort": 1,
+   "label": "backup 4G",
+   "properties": {}
+  },
+  {
+   "id": "l18",
+   "from": "fw",
+   "fromPort": 2,
+   "to": "core",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l19",
+   "from": "core",
+   "fromPort": 3,
+   "to": "swsrv",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l20",
+   "from": "core",
+   "fromPort": 2,
+   "to": "sw1",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l21",
+   "from": "core",
+   "fromPort": 1,
+   "to": "sw2",
+   "toPort": 0,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l22",
+   "from": "core",
+   "fromPort": 1,
+   "to": "pbx",
+   "toPort": 3,
+   "label": "",
+   "properties": {}
+  },
+  {
+   "id": "l23",
+   "from": "core",
+   "fromPort": 1,
+   "to": "wlc",
+   "toPort": 3,
+   "label": "",
+   "properties": {}
+  }
+ ]
+}

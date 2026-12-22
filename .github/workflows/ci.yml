@@ -1,0 +1,199 @@
+name: CI
+
+# Every push to main and every pull request builds, tests and makes the
+# (unsigned) installers, downloadable from the run's artifacts.
+# Pushing a tag like v0.2.0 also publishes them as a GitHub Release.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+# The build only reads the code; the release job below asks for more itself.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Windows and Linux are built and tested locally (README, "Compilare");
+        # Actions minutes go to the macOS build only. The Windows and
+        # Linux steps below stay, to bring them back by adding them here:
+        #   os: [ubuntu-24.04, windows-2022, macos-latest]
+        os: [macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: '6.10.*'
+          modules: ''
+          cache: true
+
+      - name: Version
+        shell: bash
+        run: |
+          v=$(sed -n 's/^project(NetDraft VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          echo "NETD_VERSION=$v" >> "$GITHUB_ENV"
+
+      # libvisio (old .vsd drawings and .vss stencils) is built from 3rdparty/ and
+      # needs Boost headers, libxml2 and zlib.
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxcb-cursor0 libfuse2 desktop-file-utils libboost-dev libxml2-dev zlib1g-dev
+
+      - name: macOS packages
+        if: runner.os == 'macOS'
+        run: brew install boost   # headers only; libxml2, zlib and iconv come with the SDK
+
+      - name: Windows packages (vcpkg)
+        if: runner.os == 'Windows'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ github.workspace }}/vcpkg-cache
+          key: vcpkg-${{ hashFiles('.github/workflows/ci.yml') }}
+
+      - name: Windows packages (install)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/vcpkg-cache
+        run: |
+          New-Item -ItemType Directory -Force $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
+          & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" install --triplet x64-windows-static-md `
+            boost-spirit boost-phoenix boost-algorithm boost-lexical-cast boost-optional boost-serialization `
+            libxml2 zlib
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "VCPKG_ROOT=$($env:VCPKG_INSTALLATION_ROOT -replace '\\','/')" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Configure
+        shell: bash
+        run: |
+          extra=()
+          if [ "$RUNNER_OS" = "macOS" ]; then extra+=('-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64'); fi
+          if [ "$RUNNER_OS" = "Linux" ]; then extra+=('-DCMAKE_INSTALL_PREFIX=/usr'); fi
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            extra+=("-DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static-md)
+          fi
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DNETD_SYSTEM_LIBVISIO=OFF -DNETD_REQUIRE_LIBVISIO=ON "${extra[@]}"
+
+      - name: Test files
+        shell: bash
+        run: scripts/fetch-test-files.sh
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        shell: bash
+        run: |
+          if ! ctest --test-dir build -C Release --output-on-failure; then
+            # Show the failing checks even where the console output got lost.
+            for t in $(ctest --test-dir build -C Release --rerun-failed -N | sed -n 's/.*Test *#[0-9]*: \([a-z_]*\).*/\1/p'); do
+              exe=$(find build -name "$t" -o -name "$t.exe" | head -1)
+              "$exe" -o "$t.txt,txt" || true
+              cat "$t.txt" || true
+            done
+            exit 1
+          fi
+
+      # --- Windows: Setup.exe made with Inno Setup -------------------------------
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/NetDraft | Out-Null
+          Copy-Item build/Release/netdraft.exe dist/NetDraft/
+          Copy-Item build/Release/netdraft-mcp.exe dist/NetDraft/
+          Copy-Item examples dist/NetDraft/ -Recurse
+          Copy-Item LICENSE dist/NetDraft/LICENSE.txt
+          Copy-Item licenses dist/NetDraft/ -Recurse
+          windeployqt --release --no-translations --compiler-runtime dist/NetDraft/netdraft.exe
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          & $iscc /DAppVersion=$env:NETD_VERSION /DSourceDir=..\dist\NetDraft /DOutputDir=..\dist packaging\netdraft.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path dist/NetDraft -DestinationPath "dist/NetDraft-$env:NETD_VERSION-Windows-portable.zip"
+          Remove-Item dist/NetDraft -Recurse
+
+      # --- macOS: universal .app in a .dmg with an Applications link ------------
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          # The MCP server for AI assistants lives next to the app binary.
+          cp build/netdraft-mcp build/NetDraft.app/Contents/MacOS/
+          macdeployqt build/NetDraft.app -executable=build/NetDraft.app/Contents/MacOS/netdraft-mcp
+          # Ad-hoc signature only (no Apple certificate): required to run on Apple silicon.
+          codesign --force --deep --sign - build/NetDraft.app
+          mkdir -p dmg dist
+          cp -R build/NetDraft.app dmg/
+          ln -s /Applications dmg/Applications
+          cp -R examples dmg/Examples
+          cp -R licenses dmg/Licenses
+          cp LICENSE dmg/Licenses/GPL-3.0.txt
+          hdiutil create -volname "NetDraft $NETD_VERSION" -srcfolder dmg -ov -format UDZO "dist/NetDraft-$NETD_VERSION-macOS.dmg"
+
+      # --- Linux: AppImage ------------------------------------------------------
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+          LINUXDEPLOY_OUTPUT_VERSION: ${{ env.NETD_VERSION }}
+        run: |
+          DESTDIR=$PWD/AppDir cmake --install build
+          # Fixed releases, checked by hash: the "continuous" builds change under us.
+          curl -sSLo linuxdeploy https://github.com/linuxdeploy/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-x86_64.AppImage
+          curl -sSLo linuxdeploy-plugin-qt https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/1-alpha-20250213-1/linuxdeploy-plugin-qt-x86_64.AppImage
+          echo "c20cd71e3a4e3b80c3483cef793cda3f4e990aca14014d23c544ca3ce1270b4d  linuxdeploy" | sha256sum -c -
+          echo "15106be885c1c48a021198e7e1e9a48ce9d02a86dd0a1848f00bdbf3c1c92724  linuxdeploy-plugin-qt" | sha256sum -c -
+          chmod +x linuxdeploy linuxdeploy-plugin-qt
+          export QMAKE=$(command -v qmake6 || command -v qmake)
+          export EXTRA_QT_MODULES="svg"
+          export EXTRA_PLATFORM_PLUGINS="libqoffscreen.so"   # netdraft --mcp on servers without a display
+          ./linuxdeploy --appdir AppDir --plugin qt --output appimage \
+            -e AppDir/usr/bin/netdraft -e AppDir/usr/bin/netdraft-mcp \
+            -d AppDir/usr/share/applications/netdraft.desktop \
+            -i AppDir/usr/share/icons/hicolor/256x256/apps/netdraft.png \
+            || ./linuxdeploy --appdir AppDir --plugin qt --output appimage \
+               -e AppDir/usr/bin/netdraft -e AppDir/usr/bin/netdraft-mcp \
+               -d AppDir/usr/share/applications/netdraft.desktop \
+               -i AppDir/usr/share/icons/hicolor/256x256/apps/netdraft.png
+          mkdir -p dist
+          mv NetDraft*.AppImage "dist/NetDraft-$NETD_VERSION-x86_64.AppImage"
+          chmod +x dist/*.AppImage
+
+      - name: Upload installers
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: NetDraft-${{ runner.os }}
+          path: dist/
+          retention-days: 30
+
+  # Publishes the macOS .dmg; the Windows and Linux installers, built locally,
+  # are added to the same release by hand (gh release upload <tag> <files>).
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifacts/* --repo "$GITHUB_REPOSITORY" \
+            --title "NetDraft ${GITHUB_REF_NAME#v}" --generate-notes \
+            --notes "Installer non firmati. Windows: SmartScreen → Ulteriori informazioni → Esegui comunque. macOS: clic destro sull'app → Apri (o Impostazioni → Privacy e sicurezza → Apri comunque). Linux: chmod +x sul file .AppImage."

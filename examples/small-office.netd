@@ -1,0 +1,22 @@
+{
+  "format": "netdraft",
+  "version": 2,
+  "title": "Small office",
+  "nodes": [
+    {"id": "inet", "stencil": "generic/cloud", "label": "Internet", "x": 260, "y": 0, "w": 64, "h": 64, "properties": {}},
+    {"id": "fw1", "stencil": "generic/firewall", "label": "FW1", "x": 260, "y": 130, "w": 64, "h": 64, "properties": {"vendor": "Fortinet", "mgmtIp": "10.0.0.1"},
+     "notes": [{"title": "Configuration", "body": "config system interface\n    edit \"wan1\"\n        set mode dhcp\n    next\n    edit \"internal\"\n        set ip 10.0.0.1 255.255.255.0\n    next\nend"},
+               {"title": "Inventory", "body": "Serial: (to fill in)\nRack: A, U12\nSupport contract: (to fill in)"}]},
+    {"id": "sw1", "stencil": "generic/switch", "label": "SW-Core", "x": 250, "y": 270, "w": 80, "h": 46, "properties": {"vendor": "MikroTik"}},
+    {"id": "ap1", "stencil": "generic/access-point", "label": "AP-1", "x": 60, "y": 400, "w": 64, "h": 64, "properties": {}},
+    {"id": "srv1", "stencil": "generic/server", "label": "NAS", "x": 260, "y": 400, "w": 64, "h": 64, "properties": {}},
+    {"id": "pc1", "stencil": "generic/pc", "label": "PC-01", "x": 460, "y": 400, "w": 64, "h": 64, "properties": {}}
+  ],
+  "links": [
+    {"id": "l1", "from": "inet", "fromPort": 2, "to": "fw1", "toPort": 0, "label": "WAN", "properties": {}},
+    {"id": "l2", "from": "fw1", "fromPort": 2, "to": "sw1", "toPort": 0, "label": "", "properties": {}},
+    {"id": "l3", "from": "sw1", "fromPort": 3, "to": "ap1", "toPort": 0, "label": "VLAN 20", "properties": {}},
+    {"id": "l4", "from": "sw1", "fromPort": 2, "to": "srv1", "toPort": 0, "label": "", "properties": {}},
+    {"id": "l5", "from": "sw1", "fromPort": 1, "to": "pc1", "toPort": 0, "label": "", "properties": {}}
+  ]
+}

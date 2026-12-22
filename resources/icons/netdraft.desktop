@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=NetDraft
+GenericName=Network Diagram Editor
+GenericName[it]=Editor di diagrammi di rete
+Comment=Draw network diagrams with notes, layers and Visio stencils
+Comment[it]=Disegna diagrammi di rete con note, livelli e stencil Visio
+Exec=netdraft %f
+Icon=netdraft
+Terminal=false
+Categories=Graphics;VectorGraphics;Qt;
+MimeType=application/x-netdraft;
