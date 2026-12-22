@@ -133,6 +133,15 @@ jobs:
           macdeployqt build/NetDraft.app -executable=build/NetDraft.app/Contents/MacOS/netdraft-mcp
           # Ad-hoc signature only (no Apple certificate): required to run on Apple silicon.
           codesign --force --deep --sign - build/NetDraft.app
+          codesign --verify --deep --strict build/NetDraft.app
+          # Both programs must run on macOS 13, Intel and Apple silicon.
+          for f in NetDraft netdraft-mcp; do
+            otool -arch all -l "build/NetDraft.app/Contents/MacOS/$f" | grep minos | tee minos.txt
+            [ "$(grep -c 'minos 13.0' minos.txt)" = 2 ] || { echo "$f needs a newer macOS"; exit 1; }
+          done
+          # The packaged app starts and answers an assistant.
+          echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+            | build/NetDraft.app/Contents/MacOS/NetDraft --mcp | grep "\"$NETD_VERSION\""
           mkdir -p dmg dist
           cp -R build/NetDraft.app dmg/
           ln -s /Applications dmg/Applications
@@ -140,6 +149,7 @@ jobs:
           cp -R licenses dmg/Licenses
           cp LICENSE dmg/Licenses/GPL-3.0.txt
           hdiutil create -volname "NetDraft $NETD_VERSION" -srcfolder dmg -ov -format UDZO "dist/NetDraft-$NETD_VERSION-macOS.dmg"
+          shasum -a 256 dist/*.dmg
 
       # --- Linux: AppImage ------------------------------------------------------
       - name: Package (Linux)

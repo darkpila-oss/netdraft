@@ -12,7 +12,7 @@ Download the `NetDraft-…-Setup.exe` installer and run it. The installers are n
 
 ### macOS
 
-Open the `.dmg` file and drag NetDraft to Applications. Because the app is not signed by Apple, the first time open the icon's context menu (right-click or Ctrl+click), choose **Open** and confirm. After that it opens normally. The package runs on both Intel and Apple Silicon Macs.
+Open the `.dmg` file and drag NetDraft to Applications. The app is not signed by Apple, so macOS blocks it: try to open the app once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**. After that it opens normally. macOS 13 or later is required. The package runs on both Intel and Apple Silicon Macs.
 
 ### Linux
 
@@ -394,7 +394,7 @@ A NetDraft drawing is a `.netd` file in readable JSON. It holds pages, layers, d
 ## Troubleshooting
 
 - **Windows says "Windows protected your PC"**: the installer is not signed. Choose **More info → Run anyway**.
-- **macOS says the app can't be opened**: right-click the app → **Open**, then confirm.
+- **macOS says the app can't be opened**: try to open the app once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**.
 - **The AI assistant does not connect**: check that **AI → Let AI Assistants Use NetDraft** is on and that the port in the assistant's settings is the same as in the **Connect an AI Assistant** window. If the port is busy, choose another one. From another computer: check that **Local network** is on, that the token is the current one, that its address is allowed and that the firewall lets the port through.
 - **A Visio stencil imports only a few shapes**: the list of skipped shapes, with the reason, appears at the end of the import. Usually they are text-only masters, or pictures in pure EMF+ format, which NetDraft does not draw.
 - **The map background does not show**: check that **View → Online Maps** is on and that the computer is connected to the internet. If a company proxy or firewall blocks `tile.openstreetmap.org`, ask for it to be allowed or set another server in **Page → Map Background… → Map server (advanced)**.

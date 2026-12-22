@@ -12,7 +12,7 @@ Scarica l'installer `NetDraft-…-Setup.exe` ed eseguilo. Gli installer per ora 
 
 ### macOS
 
-Apri il file `.dmg` e trascina NetDraft in Applicazioni. Dato che l'app non è firmata da Apple, la prima volta apri il menu contestuale dell'icona (clic destro o Ctrl+clic) e scegli **Apri**, poi conferma. Le volte successive si apre normalmente. Il pacchetto funziona sia sui Mac Intel sia su Apple Silicon.
+Apri il file `.dmg` e trascina NetDraft in Applicazioni. L'app non è firmata da Apple, quindi macOS la blocca: apri l'app una prima volta, poi vai in **Impostazioni di Sistema → Privacy e sicurezza** e premi **Apri comunque**. Le volte successive si apre normalmente. Serve macOS 13 o successivo. Il pacchetto funziona sia sui Mac Intel sia su Apple Silicon.
 
 ### Linux
 
@@ -394,7 +394,7 @@ Un disegno NetDraft è un file `.netd` in formato JSON leggibile, che contiene p
 ## Problemi comuni
 
 - **Windows mostra "PC protetto"**: l'installer non è firmato. Scegli **Ulteriori informazioni → Esegui comunque**.
-- **macOS dice che l'app non può essere aperta**: clic destro sull'app → **Apri**, poi conferma.
+- **macOS dice che l'app non può essere aperta**: apri l'app una prima volta, poi vai in **Impostazioni di Sistema → Privacy e sicurezza** e premi **Apri comunque**.
 - **L'assistente AI non si collega**: controlla che **AI → Consenti agli assistenti AI di usare NetDraft** sia attivo e che la porta nella configurazione dell'assistente sia la stessa della finestra **Collega un assistente AI**. Se la porta è occupata, scegline un'altra. Da un altro computer: controlla che **Rete locale** sia attiva, che il token sia quello attuale, che il suo indirizzo sia tra quelli consentiti e che il firewall lasci passare la porta.
 - **Uno stencil Visio importa poche forme**: l'elenco delle forme saltate, con il motivo, compare alla fine dell'importazione. Di solito sono master con solo testo, o immagini nel formato EMF+ puro, che NetDraft non disegna.
 - **La mappa di sfondo non compare**: controlla che **Visualizza → Mappe online** sia attivo e che il computer sia collegato a internet. Se un proxy o un firewall aziendale blocca `tile.openstreetmap.org`, chiedi di sbloccarlo o indica un altro server in **Pagina → Mappa di sfondo… → Server della mappa (avanzate)**.

@@ -8,8 +8,8 @@
 ## In breve
 
 - **Versione**: 0.4.2 (`CMakeLists.txt`) su `main`. Installer in `releases/0.4.2/`: Windows
-  Setup + zip portabile (da ARBORSTONE) e AppImage Linux. Mac da compilare con GitHub Actions appena il repository è pubblico.
-- **Repository**: `darkpila-oss/netdraft`, da pubblicare con una cronologia che riparte dalla 0.4.2.
+  Setup + zip portabile (da ARBORSTONE) e AppImage Linux. Dmg Mac universale da GitHub Actions (macOS 13+).
+- **Repository**: `darkpila-oss/netdraft`, pubblico dal 2026-12-22 con una cronologia che riparte dalla 0.4.2.
   I numeri di PR e i commit citati prima di allora sono dell'archivio privato. Licenza
   GPL-3.0-or-later.
 - **Funzioni**: le 7 fasi del piano sono complete, più informazioni sugli oggetti (file, link,
@@ -27,14 +27,13 @@
 |---|---|---|
 | Windows | ✔ ARBORSTONE, `build-netdraft.ps1` | Qt 6.10, vcpkg, Inno Setup 6, VS 2026 Build Tools |
 | Linux | ✔ ARBORSTONE in WSL Ubuntu-24.04 (anche container cloud) | AppImage richiede glibc ≥ 2.38 |
-| macOS | ⏸ GitHub Actions | Si compila appena il repository è pubblico |
+| macOS | ✔ GitHub Actions | A ogni push o PR senza `[skip ci]` |
 | Build notturna | ✔ `nightly.ps1` su ARBORSTONE, ~03:10 | Windows + Linux + test di `main`; avvisa solo se fallisce; funziona solo con l'app Claude aperta |
 
 ## Bloccato / in attesa
 
 | Cosa | In attesa di | Da quando |
 |---|---|---|
-| Build e installer macOS | pubblicazione del repository | 2026-12-19 |
 | Prova della mappa OSM con i server veri | prova su ARBORSTONE/Windows: il cloud non raggiunge tile.openstreetmap.org e Nominatim | 2026-12-19 |
 | Export `.vsdx` verificato solo in LibreOffice | qualcuno con Microsoft Visio | 2026-12-18 |
 
