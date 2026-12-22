@@ -118,12 +118,11 @@ Strumenti: `get_overview`, `list_shapes`, `list_items`, `get_item`, `add_device`
 Gli installer sono nella cartella [`releases`](releases), una sottocartella per versione:
 
 - **Windows**: `NetDraft-<versione>-Windows-Setup.exe` oppure `NetDraft-<versione>-Windows-portable.zip`.
-- **macOS**: la versione compilata (`.dmg` universale, Intel e Apple Silicon) è in arrivo.
-  Nel frattempo si può [compilare dai sorgenti](#compilare).
+- **macOS** 13 o successivo: `NetDraft-<versione>-macOS.dmg` (universale, Intel e Apple Silicon).
 - **Linux**: `NetDraft-<versione>-x86_64.AppImage` (`chmod +x`, poi avvialo).
 
 Gli installer non sono ancora firmati: su Windows scegli **Ulteriori informazioni → Esegui
-comunque**, su macOS clic destro sull'app → **Apri**. I dettagli sono nel [manuale](docs/manual/manual_it.md).
+comunque**, su macOS **Impostazioni → Privacy e sicurezza → Apri comunque**. I dettagli sono nel [manuale](docs/manual/manual_it.md).
 
 ## Lingue e manuale
 

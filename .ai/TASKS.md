@@ -22,7 +22,6 @@ In ordine di priorità indicativo. Prima di prenderne una non banale, conferma l
 
 | ID | Attività | Note |
 |---|---|---|
-| T-003 | Build e installer macOS (dmg universale) e rilascio Mac di 0.2.0 o successiva | Appena il repository è pubblico: basta un push su main |
 | T-004 | Provare la mappa OSM con i server veri (tile, Nominatim, attribuzione, stampa) | Su ARBORSTONE; il cloud non li raggiunge |
 | T-005 | Testo dei master negli stencil Visio | Limite noto, vedi docs/ROADMAP.md "Fase 7" |
 | T-006 | Immagini solo EMF+ (GDI+) negli stencil | Limite noto di `src/stencils/Metafile.cpp` |
@@ -34,6 +33,7 @@ In ordine di priorità indicativo. Prima di prenderne una non banale, conferma l
 
 | ID | Attività | PR | Chiusa |
 |---|---|---|---|
+| T-003 | Installer macOS 0.4.2 (dmg universale, macOS 13+) | #1 | 2026-12-22 |
 | T-019 | Pulizia prima della pubblicazione e versione 0.4.2 | 0.4.2 | 2026-12-22 |
 | T-018 | Ancoraggio dei collegamenti ai punti in basso, segnalato da un beta tester (`R-027`) | #16 | 2026-12-22 |
 | T-008 | Simulazione didattica stile Packet Tracer: **annullata**, fuori da NetDraft (semmai un progetto separato) | #15 | 2026-12-22 |
