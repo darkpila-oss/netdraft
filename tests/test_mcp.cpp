@@ -411,6 +411,31 @@ private slots:
         QVERIFY(call(e, d, "connect", {{"from", "R1"}, {"to", "R2"}, {"color", "#000000;html=1"}}).value("isError").toBool());
     }
 
+
+    void labelsOnTwoLines()
+    {
+        McpEngine e(host());
+        Drawing d;
+        d.pages << Document();
+        call(e, d, "add_device", {{"label", "NanoT4-1"}, {"shape", "router"}});
+        call(e, d, "add_device", {{"label", "NanoT4-2\n50.209"}, {"shape", "router"}});
+        McpEngine::Change ch;
+        call(e, d, "update_device", {{"id", "NanoT4-1"}, {"label", "NanoT4-1\n50.208"}}, &ch);
+        QCOMPARE(d.pages[0].nodes[0].label, QString("NanoT4-1\n50.208"));
+        QCOMPARE(oneLine(d.pages[0].nodes[0].label), QString("NanoT4-1 50.208"));
+
+        // Still found by its name, by the whole label and by the label on one line.
+        for (const char *ref : {"NanoT4-1", "nanot4-1\n50.208", "NanoT4-1 50.208"})
+            QVERIFY2(!call(e, d, "get_item", {{"id", ref}}).value("isError").toBool(), ref);
+        QVERIFY(!call(e, d, "connect", {{"from", "NanoT4-1"}, {"to", "NanoT4-2"}}).value("isError").toBool());
+
+        // A whole label wins over a first line; two equal first lines are not guessed.
+        call(e, d, "add_device", {{"label", "NanoT4-1"}, {"shape", "switch"}});
+        call(e, d, "update_device", {{"id", "NanoT4-1"}, {"x", 777}, {"y", 0}});
+        QCOMPARE(d.pages[0].nodes[2].pos.x(), 777.0);
+        call(e, d, "update_device", {{"id", "NanoT4-1"}, {"label", "NanoT4-1\nspare"}});
+        QVERIFY(call(e, d, "get_item", {{"id", "NanoT4-1"}}).value("isError").toBool());
+    }
 };
 
 QTEST_GUILESS_MAIN(TestMcp)

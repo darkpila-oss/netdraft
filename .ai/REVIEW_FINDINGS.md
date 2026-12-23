@@ -13,12 +13,14 @@ Gravità: `alta` (perdita di dati, sicurezza, crash) · `media` (funzione sbagli
 
 | ID | Trovato | Da | Gravità | Dove | Descrizione e come riprodurlo | Stato |
 |---|---|---|---|---|---|---|
-| — | | | | | Nessuno al 2026-12-22 | |
+| — | | | | | Nessuno al 2026-12-23 | |
 
 ## Chiusi di recente
 
 | ID | Trovato | Gravità | Dove | Descrizione | PR |
 |---|---|---|---|---|---|
+| R-029 | 2026-12-23 | bassa | `PropertiesPanel.cpp` | Se il pannello Proprietà veniva distrutto con il cursore in un campo, il campo confermava quando il pannello era già in parte distrutto (uso di memoria liberata). Il distruttore ora scollega i campi | #3 |
+| R-028 | 2026-12-23 | media | `NodeItem.cpp` | Etichetta di un dispositivo con `\n` (da MCP o dal file): il riquadro era alto una riga e il resto veniva tagliato, sulla pagina e negli export; la larghezza era quella di tutto il testo su una riga. Segnalato da R2Cptp (issue #2) | #3 |
 | R-027 | 2026-12-22 | media | `DiagramScene.cpp`, `NodeItem.cpp` | Trascinando l'estremo di un collegamento sul punto in basso di un dispositivo con nome, l'aggancio si perdeva: il punto è disegnato sotto il nome, proprio sul bordo dell'area sensibile, e il bordo dell'icona era troppo lontano dal punto. Ora conta la distanza dal punto (12 px, anche fuori dalla forma) e tutto il tratto tra icona e punto vale come punto | #16 |
 | R-026 | 2026-12-21 | bassa | `CMakeLists.txt`, `tests/test_map.cpp` | Su Windows l'offscreen di Qt non trovava font (misure del testo sbagliate nei test); con i font `test_map::printoutHasMapAndCredit` contava i pixel chiari su una riga che attraversa il testo. Ora i test offscreen su Windows hanno `QT_QPA_FONTDIR` e il test misura il margine del riquadro | `claude/project-thread-2x35iz` |
 | R-025 | 2026-12-21 | bassa | `McpEngine.cpp` | `serverInfo.version` di MCP era fisso a "0.1.0": ora è la versione di `CMakeLists.txt` | `claude/project-thread-2x35iz` |

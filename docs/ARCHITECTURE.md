@@ -106,7 +106,7 @@ Le frecce vanno solo verso il basso: `core` non conosce la GUI, `canvas`/`stenci
 
 ## Test
 
-- Qt Test, un eseguibile per area (`test_document`, `test_arrange`, `test_labels`, `test_routing`, `test_geo`,
+- Qt Test, un eseguibile per area (`test_document`, `test_arrange`, `test_labels`, `test_properties`, `test_routing`, `test_geo`,
   `test_scene`, `test_map`, `test_network`, `test_exchange`, `test_mcp`, `test_mcpserver`,
   `test_stencils`, `test_metafile`, `test_drawing`), registrati con `add_test` in `CMakeLists.txt`.
 - Senza schermo: `QT_QPA_PLATFORM=offscreen`. `test_map` usa un server di tile locale

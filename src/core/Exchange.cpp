@@ -61,7 +61,7 @@ static QString nodeName(const Node &n)
 {
     const QString h = n.properties.value("hostname").toString().trimmed();
     if (!h.isEmpty()) return h;
-    return n.label.trimmed().isEmpty() ? n.id : n.label.trimmed();
+    return n.label.trimmed().isEmpty() ? n.id : oneLine(n.label).trimmed();
 }
 
 // --- Notes ------------------------------------------------------------------------------
@@ -101,11 +101,11 @@ QString safeFileName(QString s)
 
 static QString linkTitle(const Document &doc, const Link &l)
 {
-    if (!l.label.isEmpty()) return l.label;
+    if (!l.label.isEmpty()) return oneLine(l.label);
     QString a, b;
     for (const Node &n : doc.nodes) {
-        if (n.id == l.fromNode) a = n.label;
-        if (n.id == l.toNode) b = n.label;
+        if (n.id == l.fromNode) a = oneLine(n.label);
+        if (n.id == l.toNode) b = oneLine(n.label);
     }
     return QStringLiteral("%1 – %2").arg(a, b);
 }
@@ -124,7 +124,7 @@ QString notesMarkdown(const Drawing &d)
             }
         };
         for (const Node &n : doc.nodes)
-            section(n.label.isEmpty() ? n.id : n.label, n.notes);
+            section(n.label.isEmpty() ? n.id : oneLine(n.label), n.notes);
         for (const Link &l : doc.links)
             section(linkTitle(doc, l), l.notes);
         if (!page.isEmpty()) {
@@ -154,7 +154,7 @@ QMap<QString, QByteArray> notesFiles(const Drawing &d)
             }
         };
         for (const Node &n : doc.nodes)
-            add(n.label.isEmpty() ? n.id : n.label, n.notes);
+            add(n.label.isEmpty() ? n.id : oneLine(n.label), n.notes);
         for (const Link &l : doc.links)
             add(linkTitle(doc, l), l.notes);
     }

@@ -205,7 +205,7 @@ questo formato, nella cartella dati dell'utente.
 
 ## Stato e roadmap
 
-Versione 0.4.2. Le sette fasi del piano (disporre e annotare, forme, connettori, testo e
+Versione 0.4.3. Le sette fasi del piano (disporre e annotare, forme, connettori, testo e
 contenitori, pagine e livelli, dati di rete, librerie e stencil Visio) sono complete, insieme a
 informazioni sugli oggetti, esportazioni, MCP, lingue e manuale. Il dettaglio delle funzioni e
 i limiti noti sono nella [roadmap](docs/ROADMAP.md).

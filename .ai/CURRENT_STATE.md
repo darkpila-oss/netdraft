@@ -7,7 +7,7 @@
 
 ## In breve
 
-- **Versione**: 0.4.2 (`CMakeLists.txt`) su `main`. Installer in `releases/0.4.2/`: Windows
+- **Versione**: 0.4.3 (`CMakeLists.txt`) su `main`. Installer in `releases/0.4.3/`: Windows
   Setup + zip portabile (da ARBORSTONE) e AppImage Linux. Dmg Mac universale da GitHub Actions (macOS 13+).
 - **Repository**: `darkpila-oss/netdraft`, pubblico dal 2026-12-22 con una cronologia che riparte dalla 0.4.2.
   I numeri di PR e i commit citati prima di allora sono dell'archivio privato. Licenza
@@ -17,9 +17,9 @@
   MCP nell'app e `netdraft-mcp`, lingue IT/EN con manuale, import Visio `.vsdx`/`.vsd`/`.vss`,
   immagini EMF/WMF, libreria di 129 forme, "I miei gruppi", mappa OSM sotto la pagina, forme da
   disegno con riempimento e contorno.
-- **Test**: programmi Qt Test in `tests/` (14 con `test_labels`), tutti verdi su Linux
-  (container cloud, 2026-12-21, 14/14); verdi anche su Windows (ARBORSTONE, offscreen con i font di sistema, `R-026`).
-- **PR aperte**: nessuna al 2026-12-22.
+- **Test**: programmi Qt Test in `tests/` (15 con `test_properties`), tutti verdi su Linux
+  (container cloud, 2026-12-23, 15/15); verdi anche su Windows (ARBORSTONE, 2026-12-23, 15/15, offscreen con i font di sistema, `R-026`).
+- **PR aperte**: nessuna al 2026-12-23.
 
 ## Ambienti di build
 
@@ -43,6 +43,7 @@ Le ultime 10 al massimo; le più vecchie si tolgono.
 
 | Data | PR / commit | Cosa |
 |---|---|---|
+| 2026-12-23 | PR #3 | Release 0.4.3. Etichette dei dispositivi su più righe, anche dal pannello Proprietà con `Shift+Invio` (issue #2, `R-028`) |
 | 2026-12-22 | 0.4.2 | Pulizia per la pubblicazione: licenze negli installer (`licenses/`), schermate senza marchi, `.vsd` di prova scaricato a parte, Actions in sola lettura |
 | 2026-12-22 | `releases/0.4.1/` | Release 0.4.1: installer Windows, zip portabile e AppImage |
 | 2026-12-22 | PR #16 | I collegamenti si agganciano ai punti in basso anche quando il dispositivo ha un nome (`R-027`) |
@@ -52,7 +53,6 @@ Le ultime 10 al massimo; le più vecchie si tolgono.
 | 2026-12-21 | PR #13 | Disposizione automatica delle etichette dei collegamenti (menu Disponi, MCP `arrange_labels`, anche dopo la disposizione automatica); etichette lunghe non più tagliate |
 | 2026-12-20 | `releases/0.3.0/` | Release 0.3.0: installer Windows, zip portabile e AppImage |
 | 2026-12-20 | `claude/fix-audit-r014-r018` | Ultimi punti dell'audit (`R-014`…`R-018`): file malformati, coordinate estreme, finestre di dialogo durante l'AI, errori di scrittura, con 20 nuovi test |
-| 2026-12-20 | `claude/fix-regressioni-sprint` | Regressioni degli sprint 1 e 2 corrette (`R-019`…`R-024`: allegati, annulla durante l'AI, mappe via MCP, crash del server MCP, test su Qt 6.4) |
 
 ## Decisioni recenti
 

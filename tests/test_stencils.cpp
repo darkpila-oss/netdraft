@@ -305,7 +305,7 @@ private slots:
         Node a;
         a.id = "a";
         a.stencilId = "vt/box";
-        a.label = "R1";
+        a.label = "R1\n10.0.0.1";
         a.pos = {100, 100};
         a.size = {80, 40};
         a.properties = {{"vendor", "Acme"}, {"mgmtIp", "10.0.0.1"}};
@@ -367,7 +367,7 @@ private slots:
         QCOMPARE(q.pageName, QString("Rete"));
         QCOMPARE(q.nodes.size(), 2);
         QCOMPARE(q.nodes[0].stencilId, QString("vt/box"));
-        QCOMPARE(q.nodes[0].label, QString("R1"));
+        QCOMPARE(q.nodes[0].label, QString("R1\n10.0.0.1"));
         QCOMPARE(q.nodes[0].properties.value("mgmtIp").toString(), QString("10.0.0.1"));
         QCOMPARE(q.nodes[0].notes.size(), 1);
         QVERIFY(q.nodes[0].notes[0].body.contains("hostname R1"));

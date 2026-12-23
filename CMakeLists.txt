@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.21)
 if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Darwin")
     set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum macOS version")
 endif()
-project(NetDraft VERSION 0.4.2 LANGUAGES C CXX)
+project(NetDraft VERSION 0.4.3 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -95,6 +95,7 @@ qt_add_executable(netdraft WIN32 MACOSX_BUNDLE
     src/app/MainWindow.h src/app/MainWindow.cpp src/app/MainWindowExchange.cpp src/app/MainWindowAi.cpp
     src/app/MainWindowHelp.cpp src/app/MainWindowMap.cpp src/app/MainWindowContext.cpp src/app/Language.h src/app/Language.cpp
     src/app/McpServer.h src/app/McpServer.cpp
+    src/app/LabelEdit.h src/app/LabelEdit.cpp
     src/app/PropertiesPanel.h src/app/PropertiesPanel.cpp
     src/app/NotesPanel.h src/app/NotesPanel.cpp
     src/app/AttachmentsPanel.h src/app/AttachmentsPanel.cpp
@@ -216,6 +217,12 @@ if(NETD_BUILD_TESTS)
     target_link_libraries(test_scene PRIVATE netd_canvas Qt6::Test)
     add_test(NAME test_scene COMMAND test_scene)
     set_tests_properties(test_scene PROPERTIES ENVIRONMENT "${NETD_OFFSCREEN_ENV}")
+    qt_add_executable(test_properties tests/test_properties.cpp src/app/LabelEdit.h src/app/LabelEdit.cpp
+        src/app/PropertiesPanel.h src/app/PropertiesPanel.cpp)
+    target_link_libraries(test_properties PRIVATE netd_canvas Qt6::Test)
+    target_include_directories(test_properties PRIVATE src)
+    add_test(NAME test_properties COMMAND test_properties)
+    set_tests_properties(test_properties PROPERTIES ENVIRONMENT "${NETD_OFFSCREEN_ENV}")
     qt_add_executable(test_drawing tests/test_drawing.cpp)
     target_link_libraries(test_drawing PRIVATE netd_canvas Qt6::Test)
     add_test(NAME test_drawing COMMAND test_drawing)

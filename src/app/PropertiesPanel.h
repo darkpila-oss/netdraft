@@ -12,6 +12,7 @@ class QGroupBox;
 namespace netd {
 
 class DiagramScene;
+class LabelEdit;
 class NodeItem;
 class LinkItem;
 class AnnotationItem;
@@ -23,6 +24,7 @@ class PropertiesPanel : public QWidget {
     Q_OBJECT
 public:
     PropertiesPanel(DiagramScene *scene, QWidget *parent = nullptr);
+    ~PropertiesPanel() override;
     void setScene(DiagramScene *scene);   // follow another page
 
 private:
@@ -39,7 +41,7 @@ private:
     LinkItem *m_link = nullptr;
     AnnotationItem *m_ann = nullptr;
     QLabel *m_title;
-    QLineEdit *m_label;
+    LabelEdit *m_label;
     QList<Field> m_nodeFields, m_linkFields;
     QWidget *m_nodeBox, *m_linkBox;
     QGroupBox *m_ifBox, *m_customBox;

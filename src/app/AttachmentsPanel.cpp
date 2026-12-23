@@ -218,9 +218,9 @@ void AttachmentsPanel::refresh()
             m_link = static_cast<LinkItem *>(sel.first());
     }
     if (m_node)
-        m_header->setText(tr("Files and relations of %1").arg(m_node->data().label));
+        m_header->setText(tr("Files and relations of %1").arg(oneLine(m_node->data().label)));
     else if (m_link)
-        m_header->setText(tr("Files of link %1").arg(m_link->data().label));
+        m_header->setText(tr("Files of link %1").arg(oneLine(m_link->data().label)));
     else
         m_header->setText(tr("Select one device or link to see its files, links and relations."));
     m_stack->setCurrentWidget(m_node || m_link ? static_cast<QWidget *>(m_tabs) : m_none);
@@ -271,7 +271,7 @@ void AttachmentsPanel::fillRelations()
             m_allNodes.append({p, n});
     const QString self = m_node->data().id;
     auto label = [&](int page, const Node &n) {
-        QString s = n.label.isEmpty() ? tr("(no label)") : n.label;
+        QString s = n.label.isEmpty() ? tr("(no label)") : oneLine(n.label);
         if (d.pages.size() > 1)
             s += QStringLiteral("  ·  ") + d.pages[page].pageName;
         return s;

@@ -8,6 +8,7 @@
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QRegularExpression>
 #include <QSaveFile>
 #include <QUuid>
 
@@ -552,6 +553,14 @@ Drawing Drawing::load(const QString &path, QString *error)
         return {};
     }
     return fromJson(jd.object(), error);
+}
+
+QString oneLine(const QString &label)
+{
+    if (!label.contains('\n') && !label.contains('\r'))
+        return label;
+    static const QRegularExpression breaks(QStringLiteral("\\s*[\r\n]\\s*"));
+    return QString(label).replace(breaks, QStringLiteral(" ")).trimmed();
 }
 
 } // namespace netd

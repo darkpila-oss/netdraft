@@ -463,7 +463,7 @@ QByteArray exportVsdx(const Drawing &d, const ShapeLookup &shapes, QString *erro
                 }
                 w.writeStartElement("Shape");
                 w.writeAttribute("ID", QString::number(id));
-                w.writeAttribute("NameU", (n.label.isEmpty() ? QStringLiteral("Device") : n.label) + QStringLiteral(".%1").arg(id));
+                w.writeAttribute("NameU", (n.label.isEmpty() ? QStringLiteral("Device") : oneLine(n.label)) + QStringLiteral(".%1").arg(id));
                 w.writeAttribute("Type", media.isEmpty() ? "Shape" : "Foreign");
                 w.writeAttribute("LineStyle", "0");
                 w.writeAttribute("FillStyle", "0");

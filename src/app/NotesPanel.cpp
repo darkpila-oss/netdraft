@@ -213,9 +213,9 @@ void NotesPanel::refresh()
     m_link = link;
 
     if (m_node)
-        m_header->setText(tr("Notes for %1").arg(m_node->data().label));
+        m_header->setText(tr("Notes for %1").arg(oneLine(m_node->data().label)));
     else if (m_link)
-        m_header->setText(tr("Notes for link %1").arg(m_link->data().label));
+        m_header->setText(tr("Notes for link %1").arg(oneLine(m_link->data().label)));
     else
         m_header->setText(tr("Select one device or link to see its notes."));
 

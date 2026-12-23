@@ -1010,6 +1010,83 @@ private slots:
         otherUndo.redo();
         QCOMPARE(other.toDocument().groups.size(), 1);
     }
+
+    void deviceLabelOnTwoLines()
+    {
+        const QString name = "SuperCiucciaVM", ip = "50.209";
+        auto load = [&](const QString &label, qreal rotation = 0) {
+            Document doc;
+            Node a; a.id = "a"; a.stencilId = "generic/router"; a.label = label; a.rotation = rotation;
+            doc.nodes << a;
+            scene->loadDocument(doc);
+            return node("a");
+        };
+        const QRectF single = load(name)->labelSceneRect();
+        const QRectF joined = load(name + ip)->labelSceneRect();
+        NodeItem *n = load(name + '\n' + ip);
+        const QRectF two = n->labelSceneRect();
+        const qreal spacing = QFontMetricsF(n->labelFont()).lineSpacing();
+        // As wide as the longest line, one line taller.
+        QCOMPARE(two.width(), single.width());
+        QVERIFY(two.width() < joined.width());
+        QCOMPARE(two.top(), single.top());
+        QVERIFY(qAbs(two.height() - single.height() - spacing) < 0.01);
+        QVERIFY(n->sceneBoundingRect().contains(two));
+        // The bottom connection point stays below the whole label.
+        QVERIFY(n->portScenePos(2).y() >= two.bottom());
+
+        // Both lines are drawn, and in full: the ink reaches the second line and
+        // stays inside the box.
+        auto inkRows = [&](const QRectF &area) {
+            QImage img(area.size().toSize() * 4, QImage::Format_RGB32);
+            img.fill(Qt::white);
+            QPainter p(&img);
+            scene->render(&p, img.rect(), area);
+            p.end();
+            int rows = 0;
+            for (int y = 0; y < img.height(); ++y)
+                for (int x = 0; x < img.width(); ++x)
+                    if (qGray(img.pixel(x, y)) < 100) { ++rows; break; }
+            return rows;
+        };
+        scene->setPrintMode(true);   // no grid
+        const QRectF second(two.left(), two.top() + spacing, two.width(), two.height() - spacing);
+        QVERIFY(inkRows(second) > 0);
+        QCOMPARE(inkRows(QRectF(two.left(), two.bottom() + 1, two.width(), 20)), 0);
+        scene->setPrintMode(false);
+
+        // Turned devices keep the label upright and under the icon.
+        for (qreal angle : {90.0, 180.0, 45.0}) {
+            NodeItem *t = load(name + '\n' + ip, angle);
+            const QRectF r = t->labelSceneRect();
+            QCOMPARE(r.height(), two.height());
+            QVERIFY(r.top() >= t->bodySceneRect().bottom());
+            QVERIFY(qAbs(r.center().x() - t->bodySceneRect().center().x()) < 0.01);
+        }
+    }
+
+    // The automatic layout keeps link labels off the second line too.
+    void arrangeLabelsAvoidsSecondLine()
+    {
+        Document doc;
+        Node a; a.id = "a"; a.stencilId = "generic/switch"; a.label = "A"; a.pos = {0, 150};
+        Node b; b.id = "b"; b.stencilId = "generic/switch"; b.label = "B"; b.pos = {700, 150};
+        Node c; c.id = "c"; c.stencilId = "generic/router"; c.label = "Server in the middle\n10.0.0.2"; c.pos = {350, 0};
+        Link l{"l", "a", 1, "b", 3, "TRUNK 10,20", {}};
+        l.route = "straight";
+        doc.nodes << a << b << c;
+        doc.links << l;
+        scene->loadDocument(doc);
+        // Slide the device so that only its second line covers the link's label.
+        Document d = scene->toDocument();
+        const QRectF label = scene->linkById("l")->labelSceneRect();
+        const QRectF name = node("c")->labelSceneRect();
+        d.nodes[2].pos += QPointF(label.center().x() - name.center().x(), label.top() + 4 - name.bottom());
+        scene->loadDocument(d);
+        QVERIFY(scene->linkById("l")->labelSceneRect().intersects(node("c")->labelSceneRect()));
+        QCOMPARE(scene->arrangeLabels(), 1);
+        QVERIFY(!scene->linkById("l")->labelSceneRect().intersects(node("c")->labelSceneRect()));
+    }
 };
 
 QTEST_MAIN(TestScene)

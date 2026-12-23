@@ -14,7 +14,7 @@ Stati: `libera` (nessuno la sta facendo) · `in corso` · `in revisione` (PR ape
 
 | ID | Attività | Assegnata a | Branch / PR | Aree | Stato | Aggiornata |
 |---|---|---|---|---|---|---|
-| — | Nessuna al 2026-12-22 | | | | | |
+| — | Nessuna al 2026-12-23 | | | | | |
 
 ## Libere (da fare)
 
@@ -33,6 +33,7 @@ In ordine di priorità indicativo. Prima di prenderne una non banale, conferma l
 
 | ID | Attività | PR | Chiusa |
 |---|---|---|---|
+| T-020 | Etichette dei dispositivi su più righe, segnalate da R2Cptp nella issue #2 (`R-028`, `R-029`) | #3 | 2026-12-23 |
 | T-003 | Installer macOS 0.4.2 (dmg universale, macOS 13+) | #1 | 2026-12-22 |
 | T-019 | Pulizia prima della pubblicazione e versione 0.4.2 | 0.4.2 | 2026-12-22 |
 | T-018 | Ancoraggio dei collegamenti ai punti in basso, segnalato da un beta tester (`R-027`) | #16 | 2026-12-22 |

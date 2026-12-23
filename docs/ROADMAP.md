@@ -247,6 +247,16 @@ testata (CI su Windows, macOS e Linux).
   corrono sovrapposti, un'etichetta accanto alla linea può sembrare dell'altro; gli export
   draw.io/Visio tengono solo la posizione lungo la linea
 
+## Etichette dei dispositivi su più righe (dicembre 2026)
+
+- L'etichetta di un dispositivo può avere più righe (nome sopra, IP sotto): il riquadro è largo
+  quanto la riga più lunga e alto quanto tutte le righe, sulla pagina e negli export. Nel pannello
+  Proprietà `Shift+Invio` va a capo; via MCP basta un a capo in `label`
+- Dove serve una riga sola (ricerca, titoli, nomi nei file esportati) le righe sono unite da uno
+  spazio (`oneLine()` in `src/core/Document`). Via MCP un dispositivo si trova anche con la sola
+  prima riga, se è l'unico ad averla
+- Segnalazione e prima patch di R2Cptp (issue #2)
+
 ## Prossimi passi
 
 Le attività aperte, chi le sta facendo e le priorità sono in [.ai/TASKS.md](../.ai/TASKS.md); lo

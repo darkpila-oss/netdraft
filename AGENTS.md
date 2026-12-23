@@ -91,7 +91,7 @@ QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
 |---|---|---|
 | Windows | PC ARBORSTONE, clone `D:\Claude\netdraft`, strumenti in `D:\Claude\netdraft-tools` (Qt 6.10 via aqtinstall, vcpkg, Inno Setup 6, VS 2026 Build Tools) | `powershell -ExecutionPolicy Bypass -File D:\Claude\netdraft-tools\build-netdraft.ps1` → `D:\Claude\netdraft-dist` |
 | Linux | PC ARBORSTONE in WSL Ubuntu-24.04 (preparazione: `D:\Claude\netdraft-tools\prepare-linux.sh`); in alternativa il container cloud Ubuntu 24.04 | Comandi sopra; AppImage con i passi "Package (Linux)" di `.github/workflows/ci.yml` (linuxdeploy, `APPIMAGE_EXTRACT_AND_RUN=1`, plugin `libqoffscreen.so` obbligatorio per `--mcp`). Con Qt 6.4 di Ubuntu 24.04 l'AppImage richiede glibc ≥ 2.38 |
-| macOS | Solo GitHub Actions (`.github/workflows/ci.yml`, matrice `[macos-latest]`) | Push su una PR o su main; repository pubblico, minuti gratuiti. Il dmg si scarica dagli Artifacts della run (serve l'accesso a GitHub; il container cloud non ci arriva) e deve partire da macOS 13 |
+| macOS | Solo GitHub Actions (`.github/workflows/ci.yml`, matrice `[macos-26-intel]`) | Push su una PR o su main; repository pubblico, minuti gratuiti. Il dmg si scarica dagli Artifacts della run (serve l'accesso a GitHub; il container cloud non ci arriva) e deve partire da macOS 13 |
 
 - **Build notturna**: ARBORSTONE compila `main` (Windows + Linux + test) verso le 03:10 con
   `D:\Claude\netdraft-tools\nightly.ps1`, risultato in `D:\Claude\netdraft-nightly\dist`. Avvisa
