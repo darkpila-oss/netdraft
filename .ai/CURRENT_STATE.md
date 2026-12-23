@@ -7,7 +7,7 @@
 
 ## In breve
 
-- **Versione**: 0.4.2 (`CMakeLists.txt`) su `main`. Installer in `releases/0.4.2/`: Windows
+- **Versione**: 0.4.3 (`CMakeLists.txt`) su `main`. Installer in `releases/0.4.3/`: Windows
   Setup + zip portabile (da ARBORSTONE) e AppImage Linux. Dmg Mac universale da GitHub Actions (macOS 13+).
 - **Repository**: `darkpila-oss/netdraft`, pubblico dal 2026-12-22 con una cronologia che riparte dalla 0.4.2.
   I numeri di PR e i commit citati prima di allora sono dell'archivio privato. Licenza
@@ -18,8 +18,8 @@
   immagini EMF/WMF, libreria di 129 forme, "I miei gruppi", mappa OSM sotto la pagina, forme da
   disegno con riempimento e contorno.
 - **Test**: programmi Qt Test in `tests/` (15 con `test_properties`), tutti verdi su Linux
-  (container cloud, 2026-12-23, 15/15); su Windows 14/14 il 2026-12-21 (ARBORSTONE, offscreen con i font di sistema, `R-026`).
-- **PR aperte**: nessuna al 2026-12-22.
+  (container cloud, 2026-12-23, 15/15); verdi anche su Windows (ARBORSTONE, 2026-12-23, 15/15, offscreen con i font di sistema, `R-026`).
+- **PR aperte**: nessuna al 2026-12-23.
 
 ## Ambienti di build
 
@@ -43,7 +43,7 @@ Le ultime 10 al massimo; le più vecchie si tolgono.
 
 | Data | PR / commit | Cosa |
 |---|---|---|
-| 2026-12-23 | PR #3 | Etichette dei dispositivi su più righe, anche dal pannello Proprietà con `Shift+Invio` (issue #2, `R-028`) |
+| 2026-12-23 | PR #3 | Release 0.4.3. Etichette dei dispositivi su più righe, anche dal pannello Proprietà con `Shift+Invio` (issue #2, `R-028`) |
 | 2026-12-22 | 0.4.2 | Pulizia per la pubblicazione: licenze negli installer (`licenses/`), schermate senza marchi, `.vsd` di prova scaricato a parte, Actions in sola lettura |
 | 2026-12-22 | `releases/0.4.1/` | Release 0.4.1: installer Windows, zip portabile e AppImage |
 | 2026-12-22 | PR #16 | I collegamenti si agganciano ai punti in basso anche quando il dispositivo ha un nome (`R-027`) |
