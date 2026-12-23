@@ -52,7 +52,13 @@ jobs:
 
       - name: macOS packages
         if: runner.os == 'macOS'
-        run: brew install boost   # headers only; libxml2, zlib and iconv come with the SDK
+        # Boost headers only; libxml2, zlib and iconv come with the SDK. Not from
+        # Homebrew: on Intel it was still at it after 13 minutes.
+        run: |
+          curl -sSLfo boost.tar.xz https://github.com/boostorg/boost/releases/download/boost-1.90.0/boost-1.90.0-b2-nodocs.tar.xz
+          echo "9e6bee9ab529fb2b0733049692d57d10a72202af085e553539a05b4204211a6f  boost.tar.xz" | shasum -a 256 -c -
+          tar xJf boost.tar.xz -C "$RUNNER_TEMP" boost-1.90.0/boost
+          echo "NETD_BOOST=$RUNNER_TEMP/boost-1.90.0" >> "$GITHUB_ENV"
 
       - name: Windows packages (vcpkg)
         if: runner.os == 'Windows'
@@ -78,7 +84,7 @@ jobs:
         shell: bash
         run: |
           extra=()
-          if [ "$RUNNER_OS" = "macOS" ]; then extra+=('-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64'); fi
+          if [ "$RUNNER_OS" = "macOS" ]; then extra+=('-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' "-DBOOST_ROOT=$NETD_BOOST"); fi
           if [ "$RUNNER_OS" = "Linux" ]; then extra+=('-DCMAKE_INSTALL_PREFIX=/usr'); fi
           if [ "$RUNNER_OS" = "Windows" ]; then
             extra+=("-DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static-md)
