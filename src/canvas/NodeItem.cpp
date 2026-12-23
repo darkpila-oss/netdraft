@@ -187,8 +187,13 @@ QRectF NodeItem::labelRect() const
 {
     const QFontMetricsF fm(labelFont());
     const QRectF vb = visualBodyRect();
-    const qreal w = qMax(vb.width(), fm.horizontalAdvance(m_data.label) + 8);
-    return QRectF(vb.center().x() - w / 2, vb.bottom() + 2, w, qMax(kLabelHeight, fm.height() + 2));
+    // The widest line sets the width; every line after the first adds its height.
+    const QStringList lines = m_data.label.split('\n');
+    qreal w = vb.width();
+    for (const QString &line : lines)
+        w = qMax(w, fm.horizontalAdvance(line) + 8);
+    const qreal h = qMax(kLabelHeight, fm.height() + 2) + (lines.size() - 1) * fm.lineSpacing();
+    return QRectF(vb.center().x() - w / 2, vb.bottom() + 2, w, h);
 }
 
 QRectF NodeItem::boundingRect() const
@@ -226,7 +231,7 @@ void NodeItem::paint(QPainter *p, const QStyleOptionGraphicsItem *, QWidget *)
         QColor tc(m_data.labelStyle.textColor);
         p->setPen(tc.isValid() ? tc : QColor(0x1f, 0x29, 0x37));
         p->setFont(labelFont());
-        p->drawText(labelRect(), Qt::AlignHCenter | Qt::AlignTop, m_data.label);
+        p->drawText(labelRect(), Qt::AlignHCenter | Qt::AlignTop | Qt::TextDontClip, m_data.label);
         p->setFont(QFont());
     }
 

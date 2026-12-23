@@ -195,6 +195,8 @@ In the **Properties** panel of a device you find label, hostname, vendor, model 
 - **Interfaces**: a table with name, IP address with mask (e.g. `192.168.10.1/24`), VLAN and description.
 - **Custom fields**: your own fields, such as serial number, rack or contract. They are searched and exported.
 
+The label can take **more than one line**, for example the name above and the IP address below: in the **Label** field press `Shift+Enter` to start a new line and `Enter` to confirm. Long names then take less room and devices can sit closer together. AI assistants get the same result by putting a line break in the label.
+
 For a link you find label, from interface, to interface, speed and VLAN.
 
 ### Find

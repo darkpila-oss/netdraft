@@ -223,7 +223,7 @@ QList<SearchHit> searchDrawing(const Drawing &d, const QString &query)
     QHash<QString, QString> nodeLabels;
     for (const Document &doc : d.pages)
         for (const Node &n : doc.nodes)
-            nodeLabels.insert(n.id, n.label);
+            nodeLabels.insert(n.id, oneLine(n.label));
     auto test = [&](int page, const QString &id, const QString &kind, const QString &title, const QString &where,
                     const QString &text) {
         const int at = int(text.indexOf(q, 0, Qt::CaseInsensitive));
@@ -264,17 +264,18 @@ QList<SearchHit> searchDrawing(const Drawing &d, const QString &query)
         const Document &doc = d.pages[p];
         QHash<QString, QString> labels;
         for (const Node &n : doc.nodes)
-            labels.insert(n.id, n.label);
+            labels.insert(n.id, oneLine(n.label));
         for (const Node &n : doc.nodes) {
-            test(p, n.id, "device", n.label, QCoreApplication::translate("NetworkData", "Label"), n.label);
-            props(p, n.id, "device", n.label, n.properties);
-            notes(p, n.id, "device", n.label, n.notes);
+            const QString title = oneLine(n.label);
+            test(p, n.id, "device", title, QCoreApplication::translate("NetworkData", "Label"), title);
+            props(p, n.id, "device", title, n.properties);
+            notes(p, n.id, "device", title, n.notes);
         }
         for (const Link &l : doc.links) {
             const QString title = l.label.isEmpty()
                 ? QStringLiteral("%1 – %2").arg(labels.value(l.fromNode), labels.value(l.toNode))
-                : l.label;
-            test(p, l.id, "link", title, QCoreApplication::translate("NetworkData", "Label"), l.label);
+                : oneLine(l.label);
+            test(p, l.id, "link", title, QCoreApplication::translate("NetworkData", "Label"), oneLine(l.label));
             props(p, l.id, "link", title, l.properties);
             notes(p, l.id, "link", title, l.notes);
         }
@@ -379,7 +380,7 @@ QList<IpIssue> checkIpAddresses(const Drawing &d)
             // The management IP is usually also on an interface: count it once per device.
             QSet<QString> seen;
             for (const auto &[where, raw] : ips) {
-                const IpUse use{p, n.id, n.label, where};
+                const IpUse use{p, n.id, oneLine(n.label), where};
                 const QString addr = ipWithoutMask(raw);
                 QHostAddress h;
                 // The prefix after "/", if any, must be a number that fits the address.

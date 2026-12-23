@@ -254,4 +254,8 @@ struct Drawing {
 // coordinates within a million units, sizes above zero, nothing infinite.
 void boundGeometry(Document &doc);
 
+// A label on a single line, for lists, titles and names: its lines joined by
+// spaces. Labels without line breaks come back unchanged.
+QString oneLine(const QString &label);
+
 } // namespace netd

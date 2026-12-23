@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "app/PropertiesPanel.h"
+#include "app/LabelEdit.h"
 #include "core/DrawShapes.h"
 #include "canvas/AnnotationItem.h"
 #include "canvas/Commands.h"
@@ -28,7 +29,8 @@ PropertiesPanel::PropertiesPanel(DiagramScene *scene, QWidget *parent)
     QFont f = m_title->font();
     f.setBold(true);
     m_title->setFont(f);
-    m_label = new QLineEdit(this);
+    m_label = new LabelEdit(this);
+    m_label->setToolTip(tr("Enter confirms, Shift+Enter starts a new line"));
 
     auto makeBox = [this](QList<Field> &fields, const QList<QPair<QString, QString>> &spec) {
         auto *box = new QWidget(this);
@@ -53,7 +55,7 @@ PropertiesPanel::PropertiesPanel(DiagramScene *scene, QWidget *parent)
 
     auto *top = new QFormLayout;
     top->addRow(tr("Label"), m_label);
-    connect(m_label, &QLineEdit::editingFinished, this, &PropertiesPanel::commit);
+    connect(m_label, &LabelEdit::editingFinished, this, &PropertiesPanel::commit);
 
     // A table with + / − buttons, committed on every cell edit.
     auto makeTable = [this](const QString &title, const QStringList &cols, QGroupBox *&box) {
@@ -115,6 +117,14 @@ PropertiesPanel::PropertiesPanel(DiagramScene *scene, QWidget *parent)
 
     m_scene = nullptr;
     setScene(scene);
+}
+
+PropertiesPanel::~PropertiesPanel()
+{
+    // Closing takes the focus from the field being edited, which then asks to
+    // commit: too late, our own members are already gone by then.
+    for (QObject *child : findChildren<QObject *>())
+        child->disconnect(this);
 }
 
 void PropertiesPanel::setScene(DiagramScene *scene)
@@ -180,6 +190,7 @@ void PropertiesPanel::refresh()
     } else {
         m_title->setText(sel.isEmpty() ? tr("Nothing selected") : tr("%1 items selected").arg(sel.size()));
     }
+    m_label->setMultiLine(!m_ann);
     m_label->setText(label);
     for (const Field &fd : (m_node ? m_nodeFields : m_linkFields))
         fd.edit->setText(props.value(fd.key).toString());

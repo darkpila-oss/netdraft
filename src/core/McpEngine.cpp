@@ -104,11 +104,25 @@ Ref findItem(const Drawing &d, const QString &ref, int preferPage)
     for (int p : order) {
         const Document &doc = d.pages[p];
         for (int i = 0; i < doc.nodes.size(); ++i)
-            if (lc(doc.nodes[i].label) == r || lc(doc.nodes[i].properties.value("hostname").toString()) == r)
+            if (lc(doc.nodes[i].label) == r || lc(oneLine(doc.nodes[i].label)) == r || lc(doc.nodes[i].properties.value("hostname").toString()) == r)
                 return {p, i, Ref::NodeK};
         for (int i = 0; i < doc.annotations.size(); ++i)
             if (lc(doc.annotations[i].text.section('\n', 0, 0)) == r) return {p, i, Ref::AnnK};
     }
+    // Last, the first line of a label on several lines ("SW1" for "SW1\n10.0.0.2"),
+    // when only one device has it: a guess could change the wrong one.
+    Ref byFirstLine;
+    int found = 0;
+    for (int p = 0; p < d.pages.size(); ++p)
+        for (int i = 0; i < d.pages[p].nodes.size(); ++i) {
+            const QString &l = d.pages[p].nodes[i].label;
+            if (l.contains('\n') && lc(l.section('\n', 0, 0)) == r) {
+                byFirstLine = {p, i, Ref::NodeK};
+                ++found;
+            }
+        }
+    if (found == 1)
+        return byFirstLine;
     return {};
 }
 
@@ -336,7 +350,7 @@ QJsonArray McpEngine::tools(bool readOnly) const
          "Place a device. `shape` is a shape id from list_shapes or a plain type such as router, switch, "
          "firewall, server, pc, laptop, access point, cloud. Without x/y it goes next to `near`, or in a "
          "free row under the drawing; call auto_layout when you have added several.",
-         schema({{"label", prop("string", "Name shown under the device, e.g. SW-Core")},
+         schema({{"label", prop("string", "Name shown under the device, e.g. SW-Core. A line break starts a second line, e.g. for the IP address")},
                  {"shape", prop("string", "Shape id or type")},
                  {"page", kPage},
                  {"x", prop("number", "Left, in pixels")},
@@ -349,7 +363,7 @@ QJsonArray McpEngine::tools(bool readOnly) const
          "Rename, move, resize or change fields/interfaces of a device. Fields are merged (null or "
          "empty removes one); interfaces replace the whole table.",
          schema({{"id", prop("string", "Device id or label")},
-                 {"label", prop("string", "New label")},
+                 {"label", prop("string", "New label; a line break starts a second line")},
                  {"x", prop("number", "Left")}, {"y", prop("number", "Top")},
                  {"width", prop("number", "Width")}, {"height", prop("number", "Height")},
                  {"fields", stringMap("Fields to set or remove")},
@@ -853,7 +867,7 @@ QJsonObject McpEngine::callTool(const QString &name, const QJsonObject &a, Drawi
                 n.pos = freeSpot(doc, n.size, near);
             }
             doc.nodes << n;
-            touch(p, QStringLiteral("add_device %1").arg(n.label));
+            touch(p, QStringLiteral("add_device %1").arg(oneLine(n.label)));
             return jsonResult(QJsonObject{{"id", n.id}, {"page", p}, {"shape", shape}, {"x", qRound(n.pos.x())}, {"y", qRound(n.pos.y())}});
         }
         if (name == QLatin1String("update_device")) {
@@ -866,7 +880,7 @@ QJsonObject McpEngine::callTool(const QString &name, const QJsonObject &a, Drawi
             if (a.contains("height")) n.size.setHeight(extent(a.value("height"), 8.0));
             mergeFields(n.properties, a.value("fields").toObject());
             if (a.contains("interfaces")) setInterfaces(n.properties, interfacesFrom(a.value("interfaces").toArray()));
-            touch(r.page, QStringLiteral("update_device %1").arg(n.label));
+            touch(r.page, QStringLiteral("update_device %1").arg(oneLine(n.label)));
             return jsonResult(nodeSummary(n));
         }
         if (name == QLatin1String("connect")) {
@@ -906,7 +920,7 @@ QJsonObject McpEngine::callTool(const QString &name, const QJsonObject &a, Drawi
                     throw ToolError{QStringLiteral("Dash must be solid, dash, dot or dashdot.")};
             }
             doc.links << l;
-            touch(ra.page, QStringLiteral("connect %1–%2").arg(doc.nodes[ra.index].label, doc.nodes[rb.index].label));
+            touch(ra.page, QStringLiteral("connect %1–%2").arg(oneLine(doc.nodes[ra.index].label), oneLine(doc.nodes[rb.index].label)));
             return jsonResult(QJsonObject{{"id", l.id}, {"page", ra.page}});
         }
         if (name == QLatin1String("update_link")) {
@@ -957,7 +971,7 @@ QJsonObject McpEngine::callTool(const QString &name, const QJsonObject &a, Drawi
                 Document &doc = d.pages[page];
                 const qsizetype n = indexOf(doc.nodes, id);
                 if (n >= 0) {
-                    done << doc.nodes[n].label;
+                    done << oneLine(doc.nodes[n].label);
                     doc.nodes.removeAt(n);
                     doc.links.erase(std::remove_if(doc.links.begin(), doc.links.end(),
                                                    [&](const Link &l) { return l.fromNode == id || l.toNode == id; }),

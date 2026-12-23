@@ -4,7 +4,7 @@
 <context>
     <name>Document</name>
     <message>
-        <location filename="../src/core/Document.cpp" line="+261"/>
+        <location filename="../src/core/Document.cpp" line="+262"/>
         <location line="+238"/>
         <source>Not a NetDraft document</source>
         <translation>Non è un documento NetDraft</translation>
@@ -139,56 +139,56 @@
     <name>NetworkData</name>
     <message>
         <location filename="../src/core/NetworkData.cpp" line="+21"/>
-        <location line="+279"/>
+        <location line="+280"/>
         <source>Hostname</source>
         <translation>Hostname</translation>
     </message>
     <message>
-        <location line="-278"/>
-        <location line="+278"/>
+        <location line="-279"/>
+        <location line="+279"/>
         <source>Vendor</source>
         <translation>Produttore</translation>
     </message>
     <message>
-        <location line="-277"/>
-        <location line="+277"/>
+        <location line="-278"/>
+        <location line="+278"/>
         <source>Model</source>
         <translation>Modello</translation>
     </message>
     <message>
-        <location line="-276"/>
-        <location line="+277"/>
+        <location line="-277"/>
+        <location line="+278"/>
         <location line="+74"/>
         <source>Management IP</source>
         <translation>IP di gestione</translation>
     </message>
     <message>
-        <location line="-350"/>
-        <location line="+304"/>
+        <location line="-351"/>
+        <location line="+305"/>
         <source>From interface</source>
         <translation>Interfaccia di origine</translation>
     </message>
     <message>
-        <location line="-303"/>
-        <location line="+303"/>
+        <location line="-304"/>
+        <location line="+304"/>
         <source>To interface</source>
         <translation>Interfaccia di destinazione</translation>
     </message>
     <message>
-        <location line="-302"/>
-        <location line="+302"/>
+        <location line="-303"/>
+        <location line="+303"/>
         <source>Speed</source>
         <translation>Velocità</translation>
     </message>
     <message>
-        <location line="-301"/>
-        <location line="+302"/>
+        <location line="-302"/>
+        <location line="+303"/>
         <location line="+17"/>
         <source>VLAN</source>
         <translation>VLAN</translation>
     </message>
     <message>
-        <location line="-155"/>
+        <location line="-156"/>
         <source>depends on</source>
         <translation>dipende da</translation>
     </message>
@@ -258,7 +258,7 @@
         <translation>Nota &quot;%1&quot;</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <location line="+8"/>
         <location line="+53"/>
         <source>Label</source>
@@ -384,7 +384,7 @@
 %2</translation>
     </message>
     <message>
-        <location filename="../src/canvas/AnnotationItem.cpp" line="+193"/>
+        <location filename="../src/canvas/AnnotationItem.cpp" line="+207"/>
         <source>(missing page)</source>
         <translation>(pagina mancante)</translation>
     </message>
@@ -1492,24 +1492,24 @@ Aprilo solo se ti fidi di chi ha fatto il disegno. Aprirlo?</translation>
     <name>netd::DiagramScene</name>
     <message>
         <location filename="../src/canvas/DiagramScene.cpp" line="+481"/>
-        <location line="+1927"/>
+        <location line="+1952"/>
         <source>Add %1</source>
         <translation>Aggiungi %1</translation>
     </message>
     <message>
-        <location line="-2074"/>
+        <location line="-2099"/>
         <location line="+11"/>
         <source>Resize</source>
         <translation>Ridimensiona</translation>
     </message>
     <message>
-        <location line="+365"/>
+        <location line="+391"/>
         <source>Connect</source>
         <translation>Collega</translation>
     </message>
     <message>
-        <location line="-365"/>
-        <location line="+1395"/>
+        <location line="-391"/>
+        <location line="+1421"/>
         <location line="+2"/>
         <location line="+2"/>
         <source>Rotate</source>
@@ -1641,7 +1641,7 @@ Aprilo solo se ti fidi di chi ha fatto il disegno. Aprirlo?</translation>
         <translation>Disponi etichette</translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+83"/>
         <source>Reconnect</source>
         <translation>Ricollega</translation>
     </message>
@@ -4569,7 +4569,12 @@ Sedi, produttori, ruoli e tipi di dispositivo già presenti in NetBox si possono
 <context>
     <name>netd::PropertiesPanel</name>
     <message>
-        <location filename="../src/app/PropertiesPanel.cpp" line="+45"/>
+        <location filename="../src/app/PropertiesPanel.cpp" line="+33"/>
+        <source>Enter confirms, Shift+Enter starts a new line</source>
+        <translation>Invio conferma, Shift+Invio va a capo</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Hostname</source>
         <translation>Hostname</translation>
     </message>
@@ -4665,7 +4670,7 @@ Sedi, produttori, ruoli e tipi di dispositivo già presenti in NetBox si possono
         <translation>I tuoi campi (numero di serie, rack, contratto…). Sono inclusi nella ricerca e nelle esportazioni.</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+68"/>
         <source>Device</source>
         <translation>Dispositivo</translation>
     </message>

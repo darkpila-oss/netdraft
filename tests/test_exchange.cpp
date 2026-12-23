@@ -463,6 +463,25 @@ private slots:
         }
         mz_zip_reader_end(&z);
     }
+
+    void labelsOnTwoLines()
+    {
+        Drawing d = sample();
+        Node &n = d.pages[0].nodes[0];
+        n.label = "NanoT4-1\n50.208";
+        n.properties.remove("hostname");
+        n.notes = {Note{"Todo", "x"}};
+        QCOMPARE(importDrawio(exportDrawio(d, shape), [](const QString &) { return QString(); }).pages[0].nodes[0].label,
+                 n.label);
+        // Titles and names are on one line.
+        QVERIFY(notesMarkdown(d).contains("## NanoT4-1 50.208\n"));
+        bool file = false;
+        for (const QString &name : notesFiles(d).keys())
+            file |= name.contains("NanoT4-1 50.208 - Todo");
+        QVERIFY(file);
+        QVERIFY(exportContainerlab(d, {}, "lab").contains("    nanot4-1-50-208:\n"));
+        QVERIFY(exportGns3(d, {}, "lab").contains("\"NanoT4-1 50.208\""));
+    }
 };
 
 QTEST_GUILESS_MAIN(TestExchange)

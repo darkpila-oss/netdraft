@@ -195,6 +195,8 @@ Nel pannello **Proprietà** di un dispositivo trovi etichetta, hostname, produtt
 - **Interfacce**: una tabella con nome, indirizzo IP con maschera (es. `192.168.10.1/24`), VLAN e descrizione.
 - **Campi personalizzati**: i tuoi campi, come numero di serie, rack o contratto. Sono inclusi nella ricerca e nelle esportazioni.
 
+L'etichetta può stare **su più righe**, per esempio il nome sopra e l'indirizzo IP sotto: nel campo **Etichetta** premi `Shift+Invio` per andare a capo e `Invio` per confermare. Così i nomi lunghi occupano meno spazio e i dispositivi possono stare più vicini. Gli assistenti AI ottengono lo stesso risultato mettendo un a capo nell'etichetta.
+
 Per un collegamento trovi etichetta, interfaccia di origine e di destinazione, velocità e VLAN.
 
 ### Trova
