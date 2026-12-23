@@ -14,7 +14,7 @@ Stati: `libera` (nessuno la sta facendo) · `in corso` · `in revisione` (PR ape
 
 | ID | Attività | Assegnata a | Branch / PR | Aree | Stato | Aggiornata |
 |---|---|---|---|---|---|---|
-| — | Nessuna al 2026-12-22 | | | | | |
+| T-020 | Etichette dei dispositivi su più righe, segnalato da un utente (`R-028`) | Claude, thread "Supportare etichette su due righe" | `claude/project-thread-5ahk88` | `NodeItem.cpp`, `PropertiesPanel.*`, `McpEngine.cpp`, `Exchange.cpp`, `NetworkData.cpp`, manuale, `netdraft_it.ts` | in corso | 2026-12-23 |
 
 ## Libere (da fare)
 

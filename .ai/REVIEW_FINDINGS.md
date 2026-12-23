@@ -13,7 +13,7 @@ Gravità: `alta` (perdita di dati, sicurezza, crash) · `media` (funzione sbagli
 
 | ID | Trovato | Da | Gravità | Dove | Descrizione e come riprodurlo | Stato |
 |---|---|---|---|---|---|---|
-| — | | | | | Nessuno al 2026-12-22 | |
+| R-028 | 2026-12-23 | utente, via Andrea | media | `src/canvas/NodeItem.cpp`, `labelRect`/`paint` | Etichetta di un dispositivo con `\n` (da MCP o dal file): il riquadro è alto una riga e il testo fuori viene tagliato, quindi la seconda riga non si vede né sulla pagina né negli export; la larghezza è quella di tutto il testo su una riga | in correzione (`claude/project-thread-5ahk88`) |
 
 ## Chiusi di recente
 
