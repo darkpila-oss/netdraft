@@ -71,6 +71,8 @@ Le frecce vanno solo verso il basso: `core` non conosce la GUI, `canvas`/`stenci
 - **Nell'app**: `app/McpServer` (Streamable HTTP su 127.0.0.1:47800/mcp, facoltativo in LAN con
   token sola lettura/completo e allowlist); ogni chiamata che cambia il disegno diventa un passo di
   Annulla (`MainWindow::applyAiChange` → `applyDocument`).
+  `save_file` nell'app passa da `McpHost::saveOpenFile` (`MainWindow::saveForAi`): solo il file
+  aperto, senza finestre di dialogo, se l'utente lo consente nel menu AI, con copia `.bak`.
 - **Da riga di comando**: `netdraft-mcp` su stdio lavora su file `.netd`/`.drawio`, oppure
   `--connect` inoltra all'app aperta. `netdraft --mcp` (AppImage/macOS) forza la piattaforma Qt
   `offscreen`.

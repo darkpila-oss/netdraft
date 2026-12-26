@@ -53,6 +53,24 @@ private slots:
         QCOMPARE(pts.size(), 2);
     }
 
+    // Two shapes a few pixels apart: the link used to loop around them because
+    // the straight stubs at the ports were longer than the gap.
+    void shapesCloseTogether()
+    {
+        for (qreal gap : {1.0, 7.0, 15.0, 31.0, 33.0}) {
+            const QRectF a(-64, -32, 64, 64), b(gap, -32, 64, 64);
+            QCOMPARE(routeOrthogonal({0, 0}, {1, 0}, {gap, 0}, {-1, 0}, {a, b}), (QList<QPointF>{{0, 0}, {gap, 0}}));
+            // Not quite in line: one jog in the gap.
+            const auto jog = routeOrthogonal({0, 0}, {1, 0}, {gap, 10}, {-1, 0}, {a, b.translated(0, 10)});
+            QVERIFY(axisAligned(jog));
+            QCOMPARE(jog.size(), 4);
+            for (const QPointF &p : jog)
+                QVERIFY(p.x() >= 0 && p.x() <= gap && p.y() >= 0 && p.y() <= 10);
+        }
+        // Ports drawn outside the icons can even pass each other.
+        QCOMPARE(routeOrthogonal({0, 0}, {0, 1}, {0, -5}, {0, -1}, {}), (QList<QPointF>{{0, 0}, {0, -5}}));
+    }
+
     void elbowFollowsPortDirections()
     {
         // Leave downwards, enter from the left: one bend.

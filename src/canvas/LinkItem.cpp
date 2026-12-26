@@ -189,7 +189,7 @@ QRectF LinkItem::labelRectAt(qreal t, int side) const
     if (side != 0) {
         const QPointF u = unit(path().pointAtPercent(qMin(1.0, t + 0.002)) - path().pointAtPercent(qMax(0.0, t - 0.002)));
         const QPointF n = leftOf(u) * (side > 0 ? 1 : -1);
-        c += n * (halfExtent(size, n) + m_data.style.width / 2 + 3);
+        c += n * (halfExtent(size, n) + m_data.style.width / 2 + 3 + (qAbs(side) - 1));
     }
     QRectF r(QPointF(), size);
     r.moveCenter(c);
@@ -210,7 +210,9 @@ QRectF LinkItem::ifLabelRectAt(bool fromEnd, const QPointF &at) const
     const QFontMetricsF fm(ifFont());
     const QSizeF size = fm.size(0, text) + QSizeF(4, 0);
     QRectF r(QPointF(), size);
-    r.moveCenter(end + u * (at.x() + halfExtent(size, u)) + n * (halfExtent(size, n) + m_data.style.width / 2 + 2));
+    const qreal extra = qMax(0.0, qAbs(at.y()) - 1);
+    r.moveCenter(end + u * (at.x() + halfExtent(size, u))
+                 + n * (halfExtent(size, n) + m_data.style.width / 2 + 2 + extra));
     return r;
 }
 

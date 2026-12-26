@@ -282,6 +282,54 @@ private slots:
         QCOMPARE(d.pages[0].links.size(), 0);
     }
 
+    // The answer names what went away, also items without a text.
+    void deleteSaysWhat()
+    {
+        McpEngine e(host());
+        Drawing d;
+        call(e, d, "add_device", {{"label", "R1"}, {"shape", "router"}});
+        const QJsonArray points{QJsonArray{0, 0}, QJsonArray{50, 0}};
+        call(e, d, "add_line", {{"points", points}});
+        const QString line = d.pages[0].annotations.last().id, dev = d.pages[0].nodes[0].id;
+        McpEngine::Change ch;
+        QCOMPARE(text(call(e, d, "delete", {{"ids", QJsonArray{line, "R1"}}}, &ch)),
+                 QStringLiteral("Deleted 2 item(s): line (%1), device \"R1\" (%2)").arg(line, dev));
+        QCOMPARE(ch.summary, QString("delete line, delete R1"));
+        QVERIFY(call(e, d, "delete", {{"ids", QJsonArray{}}}).value("isError").toBool());
+    }
+
+    // In the app save_file only reaches the open file, through the app.
+    void saveOpenFile()
+    {
+        McpHost h = host();
+        int saves = 0;
+        QString refuse;
+        h.saveOpenFile = [&](QString *done) {
+            if (!refuse.isEmpty()) return refuse;
+            ++saves;
+            *done = "Saved net.netd.";
+            return QString();
+        };
+        McpEngine e(h);
+        Drawing d;
+        QCOMPARE(text(call(e, d, "save_file", {})), QString("Saved net.netd."));
+        QCOMPARE(saves, 1);
+        QVERIFY(call(e, d, "save_file", {{"path", "/tmp/other.netd"}}).value("isError").toBool());
+        QCOMPARE(saves, 1);
+        refuse = "Saving is turned off";
+        const QJsonObject r = call(e, d, "save_file", {});
+        QVERIFY(r.value("isError").toBool());
+        QCOMPARE(text(r), refuse);
+        // A read-only connection neither sees it nor can call it.
+        refuse.clear();
+        for (const QJsonValue &t : e.tools(true))
+            QVERIFY(t.toObject().value("name").toString() != "save_file");
+        const QJsonObject msg{{"jsonrpc", "2.0"}, {"id", 1}, {"method", "tools/call"},
+                              {"params", QJsonObject{{"name", "save_file"}, {"arguments", QJsonObject{}}}}};
+        QVERIFY(e.handle(msg, d, nullptr, true).value("result").toObject().value("isError").toBool());
+        QCOMPARE(saves, 1);
+    }
+
     // Huge coordinates are clamped; placing next to them still ends.
     void farAwayCoordinates()
     {

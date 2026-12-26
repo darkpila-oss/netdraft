@@ -430,9 +430,10 @@ void boundGeometry(Document &doc)
             w = point(w);
         l.style.width = within(l.style.width, 0, 1000, 2);
         l.labelT = within(l.labelT, 0, 1, 0.5);
-        l.labelSide = l.labelSide > 0 ? 1 : l.labelSide < 0 ? -1 : 0;
+        l.labelSide = qBound(-1000, l.labelSide, 1000);
         for (QPointF *at : {&l.fromIfAt, &l.toIfAt})
-            *at = QPointF(within(at->x(), 0, 1000, 4), at->y() < 0 ? -1 : 1);
+            *at = QPointF(within(at->x(), -1000, 1000, 4),
+                          at->y() < 0 ? within(at->y(), -1000, -1, -1) : within(at->y(), 1, 1000, 1));
     }
     for (Annotation &a : doc.annotations) {
         a.rect = QRectF(point(a.rect.topLeft()), QSizeF(within(a.rect.width(), 0, kMax, 160), within(a.rect.height(), 0, kMax, 60)));
@@ -553,6 +554,28 @@ Drawing Drawing::load(const QString &path, QString *error)
         return {};
     }
     return fromJson(jd.object(), error);
+}
+
+bool copyFileOver(const QString &from, const QString &to, QString *error)
+{
+    QFile in(from);
+    if (!in.exists())
+        return true;
+    QSaveFile out(to);
+    auto fail = [error](const QString &e) {
+        if (error) *error = e;
+        return false;
+    };
+    if (!in.open(QIODevice::ReadOnly))
+        return fail(in.errorString());
+    if (!out.open(QIODevice::WriteOnly))
+        return fail(out.errorString());
+    const QByteArray data = in.readAll();
+    if (in.error() != QFileDevice::NoError)
+        return fail(in.errorString());
+    if (out.write(data) != data.size() || !out.commit())
+        return fail(out.errorString());
+    return true;
 }
 
 QString oneLine(const QString &label)

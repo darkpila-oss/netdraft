@@ -92,7 +92,7 @@ Nel menu **Disponi** e nella barra degli strumenti:
 - **Stessa dimensione**: stessa larghezza, altezza o dimensione dell'ultima forma cliccata.
 - **Spaziatura…**: mette le forme selezionate a una distanza precisa tra loro.
 - **Disposizione automatica** (`Ctrl+Shift+L`): dispone la selezione, o tutta la pagina, a livelli: Internet, firewall, router, switch, host. Poi sistema anche le etichette dei collegamenti.
-- **Disponi etichette dei collegamenti**: sposta le etichette e i nomi delle interfacce dei collegamenti selezionati (o dei collegamenti dei dispositivi selezionati, o di tutta la pagina) in modo che non si coprano tra loro e non coprano dispositivi, testi o altre linee. Un'etichetta può finire sulla linea o accanto. Si annulla con `Ctrl+Z`.
+- **Disponi etichette dei collegamenti**: sposta le etichette e i nomi delle interfacce dei collegamenti selezionati (o dei collegamenti dei dispositivi selezionati, o di tutta la pagina) in modo che non si coprano tra loro e non coprano dispositivi, testi o altre linee. Un'etichetta può finire sulla linea o accanto; se i dispositivi sono così vicini che i testi non stanno lungo la linea, anche sopra, sotto o di fianco alle icone. Si annulla con `Ctrl+Z`.
 
 ## Collegamenti
 
@@ -335,7 +335,9 @@ Nella sezione **Accesso** ci sono due token:
 
 **Le configurazioni qui sotto danno** sceglie quale token mettere nelle configurazioni da copiare. Con **I programmi di questo computer senza token possono solo leggere** anche gli assistenti sullo stesso PC sono in sola lettura, a meno che non mandino il token completo. Senza l'app aperta, `netdraft-mcp --read-only` lavora sui file in sola lettura.
 
-Gli assistenti non possono scrivere file dove vogliono: lo strumento `export` scrive solo nella cartella **Documenti/NetDraft AI** (indicata nella finestra). Un programma che non manda il token è accettato solo se si presenta come `localhost`/`127.0.0.1` e non arriva da una pagina web: un sito aperto nel browser non può pilotare NetDraft.
+Gli assistenti non possono scrivere file dove vogliono: lo strumento `export` scrive solo nella cartella **Documenti/NetDraft AI** (indicata nella finestra), e il file aperto lo salvi tu. Se vuoi che possa salvarlo anche l'assistente, attiva **AI → Consenti agli assistenti di salvare il file aperto** (spento all'inizio): lo strumento `save_file` salva solo quel file, solo con accesso completo e solo se lo hai già salvato una volta. Prima del primo salvataggio dell'assistente la tua versione viene copiata accanto, con `.bak` aggiunto al nome (sostituisce un eventuale `.bak` precedente); un tuo `Ctrl+S` fa ripartire da lì.
+
+Un programma che non manda il token è accettato solo se si presenta come `localhost`/`127.0.0.1` e non arriva da una pagina web: un sito aperto nel browser non può pilotare NetDraft.
 
 ### Da un altro computer della rete
 

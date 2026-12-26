@@ -77,6 +77,8 @@ private:
     void setAiServer(bool on);
     void showAiConnectDialog();
     void applyAiChange(const Drawing &d, const McpEngine::Change &change);
+    QString saveForAi(QString *done);
+    bool writeDrawing(QString *error);   // the drawing to m_path, no dialogs
     // Help: user manual and interface language (MainWindowHelp.cpp)
     void buildHelpMenu();
     void buildLanguageMenu(QMenu *view);
@@ -161,6 +163,7 @@ private:
     FindPanel *m_find = nullptr;
     class McpServer *m_mcp = nullptr;
     QAction *m_aiAction = nullptr;
+    QAction *m_aiSaveAction = nullptr;
     QLabel *m_aiLabel = nullptr;
     QAction *m_snapAct = nullptr, *m_guidesAct = nullptr, *m_smartAct = nullptr;
     bool m_pagesDirty = false;   // pages added, removed, renamed or reordered
@@ -171,6 +174,7 @@ private:
     int m_pasteCount = 0;
     QAction *m_groupAct = nullptr, *m_ungroupAct = nullptr;
     QString m_path;
+    QString m_aiBackup;   // file whose .bak was made for the assistants' saves
     // Kept for the context menu: the same actions as the menu bar.
     QAction *m_cutAct = nullptr, *m_copyAct = nullptr, *m_pasteAct = nullptr, *m_pasteInAct = nullptr;
     QAction *m_dupAct = nullptr, *m_delAct = nullptr, *m_selAllAct = nullptr;

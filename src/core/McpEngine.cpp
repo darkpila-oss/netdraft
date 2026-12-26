@@ -537,6 +537,12 @@ QJsonArray McpEngine::tools(bool readOnly) const
              schema({{"path", prop("string", "Absolute path (default: the open file)")}}));
         tool("new_drawing", "New drawing", "Start an empty drawing (save it with save_file).",
              schema({{"title", prop("string", "Title")}}));
+    } else if (m_host.saveOpenFile) {
+        tool("save_file", "Save the drawing",
+             "Save the drawing to the file open in the app (always that file). It works only if the user "
+             "allowed it in the AI menu and has already saved the drawing once; saving can't be undone, so "
+             "do it when the user asks. To write a copy use export with format netd.",
+             schema({}));
     }
     return t;
 }
@@ -632,7 +638,9 @@ QJsonObject McpEngine::handle(const QJsonObject &msg, Drawing &d, Change *change
                  + QString(readOnly ? " This connection is READ ONLY: you can look at the drawing, search it and "
                                       "check it, but not change it."
                        : m_host.save ? " Changes stay in memory until save_file." : " Every change shows up in the open "
-                                                                                     "window and can be undone there.")}});
+                                                                                     "window and can be undone there. "
+                                                                                     "Saving is up to the user: call "
+                                                                                     "save_file only when they ask.")}});
     }
     if (method == QLatin1String("ping"))
         return reply({});
@@ -966,28 +974,34 @@ QJsonObject McpEngine::callTool(const QString &name, const QJsonObject &a, Drawi
                     if (list[i].id == id) return i;
                 return -1;
             };
+            if (targets.isEmpty()) throw ToolError{QStringLiteral("Nothing deleted: give the ids of the items.")};
             QStringList done;
+            // What was deleted: kind, name if it has one, id.
+            auto deleted = [&](int page, const QString &kind, const QString &title, const QString &id) {
+                const QString what = title.isEmpty() ? kind : QStringLiteral("%1 \"%2\"").arg(kind, title);
+                done << QStringLiteral("%1 (%2)").arg(what, id);
+                touch(page, QStringLiteral("delete %1").arg(title.isEmpty() ? kind : title));
+            };
             for (const auto &[page, id] : targets) {
                 Document &doc = d.pages[page];
                 const qsizetype n = indexOf(doc.nodes, id);
                 if (n >= 0) {
-                    done << oneLine(doc.nodes[n].label);
+                    deleted(page, QStringLiteral("device"), oneLine(doc.nodes[n].label), id);
                     doc.nodes.removeAt(n);
                     doc.links.erase(std::remove_if(doc.links.begin(), doc.links.end(),
                                                    [&](const Link &l) { return l.fromNode == id || l.toNode == id; }),
                                     doc.links.end());
                 } else if (const qsizetype l = indexOf(doc.links, id); l >= 0) {
-                    done << id;
+                    deleted(page, QStringLiteral("link"), oneLine(doc.links[l].label), id);
                     doc.links.removeAt(l);
                 } else if (const qsizetype t = indexOf(doc.annotations, id); t >= 0) {
-                    done << doc.annotations[t].text.section('\n', 0, 0);
+                    const Annotation &an = doc.annotations[t];
+                    deleted(page, an.kind == QLatin1String("path") ? QStringLiteral("line") : an.kind,
+                            an.text.section('\n', 0, 0), id);
                     doc.annotations.removeAt(t);
-                } else {
-                    continue;   // already gone with its device
-                }
-                touch(page, QStringLiteral("delete %1").arg(done.last()));
+                }   // else already gone with its device
             }
-            return textResult(QStringLiteral("Deleted: %1").arg(done.join(", ")));
+            return textResult(QStringLiteral("Deleted %1 item(s): %2").arg(done.size()).arg(done.join(", ")));
         }
         if (name == QLatin1String("set_note") || name == QLatin1String("delete_note")) {
             const Ref r = need(a.value("id").toString());
@@ -1339,6 +1353,15 @@ QJsonObject McpEngine::callTool(const QString &name, const QJsonObject &a, Drawi
             return textResult(QStringLiteral("Opened %1").arg(a.value("path").toString()));
         }
         if (name == QLatin1String("save_file")) {
+            if (!m_host.save) {   // in the app
+                if (a.contains("path"))
+                    throw ToolError{QStringLiteral("save_file only saves the file open in NetDraft, without a path. "
+                                                   "To write a copy use export with format netd.")};
+                QString saved;
+                const QString err = m_host.saveOpenFile(&saved);
+                if (!err.isEmpty()) throw ToolError{err};
+                return textResult(saved);
+            }
             const QString err = m_host.save(filePath(a.value("path").toString()), d);
             if (!err.isEmpty()) throw ToolError{err};
             return textResult(QStringLiteral("Saved %1").arg(m_host.filePath ? m_host.filePath() : a.value("path").toString()));

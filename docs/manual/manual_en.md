@@ -92,7 +92,7 @@ In the **Arrange** menu and on the toolbar:
 - **Same Size**: same width, height or size as the last shape clicked.
 - **Spacing…**: puts the selected shapes at an exact distance from each other.
 - **Auto Layout** (`Ctrl+Shift+L`): arranges the selection, or the whole page, in tiers: Internet, firewalls, routers, switches, hosts. Then it also tidies the link labels.
-- **Arrange Link Labels**: moves the labels and interface names of the selected links (or of the links of the selected devices, or of the whole page) so that they don't cover each other, devices, texts or other lines. A label can end up on the line or beside it. `Ctrl+Z` undoes it.
+- **Arrange Link Labels**: moves the labels and interface names of the selected links (or of the links of the selected devices, or of the whole page) so that they don't cover each other, devices, texts or other lines. A label can end up on the line or beside it; when the devices are so close that the texts don't fit along the line, also above, below or next to the icons. `Ctrl+Z` undoes it.
 
 ## Links
 
@@ -335,7 +335,9 @@ The **Access** section has two tokens:
 
 **Settings below give** chooses which token goes into the settings to copy. With **Programs on this computer without a token can only read**, assistants on the same PC are read only too, unless they send the full token. Without the app open, `netdraft-mcp --read-only` works on files read only.
 
-Assistants cannot write files wherever they like: the `export` tool only writes into the **Documents/NetDraft AI** folder (shown in the window). A program that sends no token is accepted only when it calls itself `localhost`/`127.0.0.1` and does not come from a web page: a site open in the browser cannot drive NetDraft.
+Assistants cannot write files wherever they like: the `export` tool only writes into the **Documents/NetDraft AI** folder (shown in the window), and you save the open file yourself. To let the assistant save it too, turn on **AI → Let Assistants Save the Open File** (off at first): the `save_file` tool saves only that file, only with full access and only if you have already saved it once. Before the assistant's first save your version is copied next to it, with `.bak` added to the name (it replaces an earlier `.bak`); after your own `Ctrl+S` this starts again.
+
+A program that sends no token is accepted only when it calls itself `localhost`/`127.0.0.1` and does not come from a web page: a site open in the browser cannot drive NetDraft.
 
 ### From another computer of the network
 

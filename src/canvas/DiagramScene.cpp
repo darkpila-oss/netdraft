@@ -2174,6 +2174,15 @@ int DiagramScene::arrangeLabels(const QStringList &linkIds)
             }
         }
         const bool movable = only.isEmpty() || only.contains(d.id);
+        // Between devices close together the texts don't fit along the line:
+        // let them move away from it too, above or below the icons. The cost
+        // keeps them by the line whenever there is a free spot.
+        qreal texts = l->labelSceneRect().width();
+        if (ifNames)
+            texts += l->ifLabelSceneRect(true).width() + l->ifLabelSceneRect(false).width();
+        const bool cramped = l->path().length() < texts + 40;
+        const QList<int> outwards = cramped ? QList<int>{12, 24, 36, 48, 60, 76, 92, 108, 124} : QList<int>{};
+        auto outCost = [](int out) { return 45 + out * 0.4; };
         if (!l->labelSceneRect().isEmpty()) {
             Slot s{l, 0, {}};
             LabelToPlace lab;
@@ -2190,6 +2199,15 @@ int DiagramScene::arrangeLabels(const QStringList &linkIds)
                         s.params << QPointF(t, side);
                     }
                 }
+                QList<int> outside = outwards;
+                if (cramped && ifNames && qAbs(l->points().first().x() - l->points()[1].x()) < 0.01)
+                    for (bool fromEnd : {true, false})   // vertical link: past a name beside it
+                        outside << int(std::ceil(l->ifLabelSceneRect(fromEnd).width())) + 6;
+                for (int out : outside)
+                    for (int side : {1 + out, -1 - out}) {
+                        lab.candidates << LabelCandidate{l->labelRectAt(0.5, side), outCost(out)};
+                        s.params << QPointF(0.5, side);
+                    }
             }
             pb.labels << lab;
             places << s;
@@ -2205,12 +2223,40 @@ int DiagramScene::arrangeLabels(const QStringList &linkIds)
                 lab.candidates << LabelCandidate{l->ifLabelSceneRect(fromEnd), 0};
                 s.params << (fromEnd ? d.fromIfAt : d.toIfAt);
             } else {
+                // On a very short link a name can end up nearer to the other
+                // device, and then it says the wrong thing: as bad as a hidden one.
+                auto area = [](NodeItem *n) { return n->bodySceneRect().united(n->labelSceneRect()); };
+                auto distance = [](const QPointF &p, const QRectF &r) {
+                    return std::hypot(std::max({r.left() - p.x(), p.x() - r.right(), 0.0}),
+                                      std::max({r.top() - p.y(), p.y() - r.bottom(), 0.0}));
+                };
+                const QRectF own = area(fromEnd ? l->fromNode() : l->toNode());
+                const QRectF other = area(fromEnd ? l->toNode() : l->fromNode());
+                auto misleading = [&](const QRectF &r) {
+                    return cramped && distance(r.center(), own) > distance(r.center(), other) ? 500.0 : 0.0;
+                };
                 for (qreal along : {4.0, 14.0, 26.0, 40.0, 56.0})
                     for (int side : {1, -1}) {
                         const QPointF at(along, side);
-                        lab.candidates << LabelCandidate{l->ifLabelRectAt(fromEnd, at), along * 0.15 + (side < 0 ? 0.5 : 0)};
+                        const QRectF r = l->ifLabelRectAt(fromEnd, at);
+                        lab.candidates << LabelCandidate{r, along * 0.15 + (side < 0 ? 0.5 : 0) + misleading(r)};
                         s.params << at;
                     }
+                // Placed by the middle of the text, so that it works for any
+                // font and length of the names.
+                const QList<QPointF> &pts = l->points();
+                const QLineF first = fromEnd ? QLineF(pts.first(), pts[1]) : QLineF(pts.last(), pts[pts.size() - 2]);
+                const QSizeF size = l->ifLabelSceneRect(fromEnd).size();
+                const qreal extent = (qAbs(first.dx()) * size.width() + qAbs(first.dy()) * size.height()) / first.length();
+                for (int out : outwards)
+                    for (qreal middle : {-60.0, -45.0, -30.0, -15.0, 0.0, 15.0, 30.0, 45.0, 60.0})
+                        for (int side : {1, -1}) {
+                            const QPointF at(middle - extent / 2, side * (1 + out));
+                            const QRectF r = l->ifLabelRectAt(fromEnd, at);
+                            lab.candidates << LabelCandidate{
+                                r, outCost(out) + qAbs(middle + 10) * 0.1 + (side < 0 ? 0.5 : 0) + misleading(r)};
+                            s.params << at;
+                        }
             }
             pb.labels << lab;
             places << s;
