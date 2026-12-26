@@ -71,6 +71,8 @@ Code stanno in [CLAUDE.md](CLAUDE.md).
   - MCP nell'app senza token: solo Host localhost e `Content-Type: application/json`, niente
     `Origin: null`; in LAN solo con token (sola lettura o completo) e allowlist.
   - Export via MCP solo dentro `Documenti/NetDraft AI` (`McpHost::fileRoot`); `netdraft-mcp --root`.
+  - `save_file` nell'app: solo il file già aperto, senza percorso, con l'opzione del menu AI (spenta
+    all'inizio) e la copia `.bak`; mai in sola lettura.
   - Strumenti MCP tutto-o-niente: un errore non lascia il disegno a metà.
   - Link non web con conferma; eseguibili e macro allegati non si aprono direttamente.
   - Mai interpolare testo letto da file in QSS o HTML (usare `QLabel` in `Qt::PlainText`).

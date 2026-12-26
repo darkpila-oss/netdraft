@@ -110,7 +110,7 @@ assistant draws, documents and tidies the network while you watch, and every cha
 Tools: `get_overview`, `list_shapes`, `list_items`, `get_item`, `add_device`, `update_device`,
 `connect`, `update_link`, `delete`, `set_note`, `delete_note`, `add_relation`, `remove_relation`,
 `attach`, `add_text`, `update_text`, `add_container`, `add_page`, `auto_layout`, `arrange_labels`, `search`, `inventory`,
-`check_ips`, `render_page`, `export`, and in the app `get_selection`, `select`.
+`check_ips`, `render_page`, `export`, and in the app `get_selection`, `select` and `save_file` (only the open file, if you allow it).
 
 ## Installing
 
@@ -204,7 +204,7 @@ user's data folder.
 
 ## Status and roadmap
 
-Version 0.4.3. The seven phases of the plan (arrange and annotate, shapes, connectors, text and
+Version 0.5.0. The seven phases of the plan (arrange and annotate, shapes, connectors, text and
 containers, pages and layers, network data, libraries and Visio stencils) are complete, together
 with object information, exports, MCP, languages and the manual. Feature details and known
 limits are in the [roadmap](docs/ROADMAP.md).

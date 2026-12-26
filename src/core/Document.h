@@ -163,11 +163,13 @@ struct Link {
     LineStyle style;
     qreal labelT = 0.5;        // label position along the line, 0..1
     // Label on the line (0) or beside it: 1 = left of the direction from
-    // `fromNode` to `toNode` (as seen on screen), -1 = right.
+    // `fromNode` to `toNode` (as seen on screen), -1 = right. Beyond 1 the rest
+    // is extra distance from the line: 13 = left, 12 units further out.
     int labelSide = 0;
     // Where the interface names (properties fromIf/toIf) sit near each end:
     // x = distance along the line from the end to the near edge of the text,
-    // y = side (1 left, -1 right, as for labelSide).
+    // (negative: back over the device), y = side and extra distance, as for
+    // labelSide.
     QPointF fromIfAt{4, 1};
     QPointF toIfAt{4, 1};
     QString layer;
@@ -257,5 +259,9 @@ void boundGeometry(Document &doc);
 // A label on a single line, for lists, titles and names: its lines joined by
 // spaces. Labels without line breaks come back unchanged.
 QString oneLine(const QString &label);
+
+// Copies `from` over `to` in one go (a failure leaves the old `to` as it was).
+// Nothing to do, and no error, when `from` does not exist.
+bool copyFileOver(const QString &from, const QString &to, QString *error = nullptr);
 
 } // namespace netd

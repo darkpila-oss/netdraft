@@ -1413,6 +1413,7 @@ bool MainWindow::openFile(const QString &path)
     }
     setDrawing(d);
     m_path = path;
+    m_aiBackup.clear();
     updateTitle();
     QTimer::singleShot(0, m_view, &DiagramView::zoomToFit);  // after layout
     return true;
@@ -1423,10 +1424,18 @@ bool MainWindow::save()
     if (m_path.isEmpty())
         return saveAs();
     QString err;
-    if (!drawing().save(m_path, &err)) {
+    if (!writeDrawing(&err)) {
         QMessageBox::warning(this, tr("Save diagram"), err);
         return false;
     }
+    m_aiBackup.clear();   // the user's version: an assistant that saves later backs it up first
+    return true;
+}
+
+bool MainWindow::writeDrawing(QString *error)
+{
+    if (!drawing().save(m_path, error))
+        return false;
     for (const Page &pg : std::as_const(m_pages))
         pg.undo->setClean();
     m_pagesDirty = false;

@@ -11,6 +11,24 @@ using namespace netd;
 class TestDocument : public QObject {
     Q_OBJECT
 private slots:
+    void copyFileOverReplaces()
+    {
+        QTemporaryDir tmp;
+        const QString a = tmp.filePath("a"), b = tmp.filePath("b");
+        QVERIFY(copyFileOver(a, b));   // nothing to copy
+        QVERIFY(!QFile::exists(b));
+        auto put = [](const QString &p, const QByteArray &t) { QFile f(p); return f.open(QIODevice::WriteOnly) && f.write(t) == t.size(); };
+        QVERIFY(put(a, "new"));
+        QVERIFY(put(b, "older text"));
+        QVERIFY(copyFileOver(a, b));
+        QFile f(b);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QCOMPARE(f.readAll(), QByteArray("new"));
+        QString err;
+        QVERIFY(!copyFileOver(a, tmp.filePath("none/b"), &err));
+        QVERIFY(!err.isEmpty());
+    }
+
     void roundTrip()
     {
         Document d;

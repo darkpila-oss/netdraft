@@ -5,13 +5,13 @@
     <name>Document</name>
     <message>
         <location filename="../src/core/Document.cpp" line="+262"/>
-        <location line="+238"/>
+        <location line="+239"/>
         <source>Not a NetDraft document</source>
         <translation>Non è un documento NetDraft</translation>
     </message>
     <message>
-        <location line="-234"/>
-        <location line="+238"/>
+        <location line="-235"/>
+        <location line="+239"/>
         <source>Document was saved by a newer version</source>
         <translation>Il documento è stato salvato da una versione più recente</translation>
     </message>
@@ -1492,12 +1492,12 @@ Aprilo solo se ti fidi di chi ha fatto il disegno. Aprirlo?</translation>
     <name>netd::DiagramScene</name>
     <message>
         <location filename="../src/canvas/DiagramScene.cpp" line="+481"/>
-        <location line="+1952"/>
+        <location line="+1988"/>
         <source>Add %1</source>
         <translation>Aggiungi %1</translation>
     </message>
     <message>
-        <location line="-2099"/>
+        <location line="-2135"/>
         <location line="+11"/>
         <source>Resize</source>
         <translation>Ridimensiona</translation>
@@ -1636,7 +1636,7 @@ Aprilo solo se ti fidi di chi ha fatto il disegno. Aprirlo?</translation>
         <translation>Ripristina percorso</translation>
     </message>
     <message>
-        <location line="+138"/>
+        <location line="+174"/>
         <source>Arrange labels</source>
         <translation>Disponi etichette</translation>
     </message>
@@ -3280,7 +3280,7 @@ Aprilo solo se ti fidi di chi ha fatto il disegno. Aprirlo?</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+160"/>
+        <location line="+169"/>
         <location filename="../src/app/MainWindowExchange.cpp" line="+42"/>
         <location line="+38"/>
         <location line="+17"/>
@@ -3288,7 +3288,7 @@ Aprilo solo se ti fidi di chi ha fatto il disegno. Aprirlo?</translation>
         <translation>Esportato %1</translation>
     </message>
     <message>
-        <location line="-152"/>
+        <location line="-161"/>
         <location line="+5"/>
         <source>Check IP addresses</source>
         <translation>Controlla indirizzi IP</translation>
@@ -3347,8 +3347,8 @@ Aprilo solo se ti fidi di chi ha fatto il disegno. Aprirlo?</translation>
 %2</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <location line="+13"/>
+        <location line="+17"/>
+        <location line="+21"/>
         <source>Save diagram</source>
         <translation>Salva diagramma</translation>
     </message>
@@ -3408,7 +3408,7 @@ Aprilo solo se ti fidi di chi ha fatto il disegno. Aprirlo?</translation>
         <translation>Senza titolo</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindowAi.cpp" line="+102"/>
+        <location filename="../src/app/MainWindowAi.cpp" line="+103"/>
         <source>&amp;AI</source>
         <translation>&amp;AI</translation>
     </message>
@@ -3424,17 +3424,27 @@ Aprilo solo se ti fidi di chi ha fatto il disegno. Aprirlo?</translation>
     </message>
     <message>
         <location line="+3"/>
+        <source>Let Assistants Save the Open File</source>
+        <translation>Consenti agli assistenti di salvare il file aperto</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Assistants with full access can save the changes to the open file. The version from before their first save is kept next to it, with .bak added to the name</source>
+        <translation>Gli assistenti con accesso completo possono salvare le modifiche nel file aperto. La versione precedente al loro primo salvataggio resta accanto al file, con .bak aggiunto al nome</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Connect an AI Assistant…</source>
         <translation>Collega un assistente AI…</translation>
     </message>
     <message>
-        <location line="+36"/>
-        <location line="+41"/>
+        <location line="+37"/>
+        <location line="+67"/>
         <source>AI: %1</source>
         <translation>AI: %1</translation>
     </message>
     <message>
-        <location line="-38"/>
+        <location line="-64"/>
         <source>AI: %1 connected</source>
         <translation>AI: %1 collegato</translation>
     </message>
@@ -3468,7 +3478,12 @@ Scegli un&apos;altra porta in AI → Collega un assistente AI.</translation>
         <translation>AI: pronto sulla porta %1</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+24"/>
+        <source>AI: saved %1</source>
+        <translation>AI: salvato %1</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source>Connect an AI Assistant</source>
         <translation>Collega un assistente AI</translation>
     </message>

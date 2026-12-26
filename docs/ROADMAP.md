@@ -257,6 +257,16 @@ testata (CI su Windows, macOS e Linux).
   prima riga, se è l'unico ad averla
 - Segnalazione e prima patch di R2Cptp (issue #2)
 
+## Icone vicine e salvataggio dagli assistenti AI (dicembre 2026)
+
+- **Disponi etichette dei collegamenti** funziona anche tra dispositivi molto vicini: se i testi non
+  stanno lungo la linea si spostano sopra, sotto o di fianco alle icone, restando dal lato del loro
+  dispositivo. `labelSide`, `fromIfAt` e `toIfAt` possono indicare anche la distanza dalla linea;
+  le versioni precedenti alla 0.5.0 aprono il file ma rimettono quei testi accanto alla linea
+- Un collegamento tra porte distanti pochi pixel è diritto, non gira più attorno alle icone
+- MCP: `delete` risponde con tipo, nome e id di ciò che ha eliminato; `save_file` anche nell'app,
+  solo per il file aperto, con un'opzione nel menu AI spenta all'inizio e una copia `.bak`
+
 ## Prossimi passi
 
 Le attività aperte, chi le sta facendo e le priorità sono in [.ai/TASKS.md](../.ai/TASKS.md); lo

@@ -764,6 +764,52 @@ private slots:
         QVERIFY(b->labelSceneRect() != was);
     }
 
+    // Two devices closer than their interface names: the names leave the line
+    // instead of ending under the icons.
+    void arrangeLabelsBetweenCloseDevices()
+    {
+        for (qreal gap : {15.0, 40.0}) {
+            for (bool vertical : {false, true}) {
+                Document doc;
+                Node a; a.id = "a"; a.stencilId = "generic/switch"; a.label = "A";
+                Node b = a; b.id = "b"; b.label = "B";
+                b.pos = vertical ? QPointF(0, a.size.height() + 20 + gap) : QPointF(a.size.width() + gap, 0);
+                Link l{"l", "a", -1, "b", -1, "TRUNK", {}};
+                l.properties.insert("fromIf", "GigabitEthernet1/0/1");
+                l.properties.insert("toIf", "GigabitEthernet1/0/24");
+                doc.nodes << a << b;
+                doc.links << l;
+                scene->loadDocument(doc);
+                QCOMPARE(scene->arrangeLabels(), 1);
+                LinkItem *it = scene->linkById("l");
+                const QList<QRectF> texts{it->labelSceneRect(), it->ifLabelSceneRect(true), it->ifLabelSceneRect(false)};
+                for (int i = 0; i < texts.size(); ++i) {
+                    for (const char *id : {"a", "b"}) {
+                        QVERIFY(!texts[i].intersects(node(id)->bodySceneRect()));
+                        QVERIFY(!texts[i].intersects(node(id)->labelSceneRect()));
+                    }
+                    for (int j = i + 1; j < texts.size(); ++j)
+                        QVERIFY(!texts[i].intersects(texts[j]));
+                }
+                // Each interface name is nearer to its own device.
+                auto distance = [&](const QRectF &text, const char *id) {
+                    const QRectF r = node(id)->bodySceneRect().united(node(id)->labelSceneRect());
+                    const QPointF p = text.center();
+                    return QLineF(p, {qBound(r.left(), p.x(), r.right()), qBound(r.top(), p.y(), r.bottom())}).length();
+                };
+                QVERIFY(distance(texts[1], "a") <= distance(texts[1], "b"));
+                QVERIFY(distance(texts[2], "b") <= distance(texts[2], "a"));
+                // The new positions survive the file.
+                QUndoStack otherUndo;
+                DiagramScene other(&otherUndo);
+                other.loadDocument(Document::fromJson(scene->toDocument().toJson()));
+                QCOMPARE(other.linkById("l")->labelSceneRect(), texts[0]);
+                QCOMPARE(other.linkById("l")->ifLabelSceneRect(true), texts[1]);
+                QCOMPARE(other.linkById("l")->ifLabelSceneRect(false), texts[2]);
+            }
+        }
+    }
+
     void distributeVertically()
     {
         select({"a", "b", "c"});

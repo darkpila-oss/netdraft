@@ -52,6 +52,9 @@ struct McpHost {
     // File mode only: open/save/new. Null in the app.
     std::function<QString(const QString &path, Drawing &out)> open;       // error or empty
     std::function<QString(const QString &path, const Drawing &in)> save;  // error or empty
+    // App only: save the open file where it is, never elsewhere and without
+    // dialogs. Returns an error or empty, and the message for the assistant in `done`.
+    std::function<QString(QString *done)> saveOpenFile;
     std::function<QString()> filePath;
     std::function<void()> reset;                         // new drawing: forget the file
     // When set, export, open_file and save_file only reach files inside this

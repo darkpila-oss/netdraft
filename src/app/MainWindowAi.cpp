@@ -85,7 +85,8 @@ static QByteArray aiReadToken()
     return aiToken(QStringLiteral("ai/readToken"));
 }
 
-// The only folder where assistants may write exports (they cannot touch other files).
+// The only folder where assistants may write exports. The one other file they can
+// write is the open drawing, if the user allows it (saveForAi).
 static QString aiExportFolder()
 {
     return QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + QStringLiteral("/NetDraft AI");
@@ -105,6 +106,13 @@ void MainWindow::buildAiMenu()
     m_aiAction->setToolTip(tr("Start the MCP server: Claude and other assistants can then draw, read and change "
                               "this drawing while you watch (every change can be undone)"));
     connect(m_aiAction, &QAction::toggled, this, &MainWindow::setAiServer);
+    m_aiSaveAction = ai->addAction(tr("Let Assistants Save the Open File"));
+    m_aiSaveAction->setCheckable(true);
+    m_aiSaveAction->setChecked(QSettings().value(QStringLiteral("ai/saveFile"), false).toBool());
+    m_aiSaveAction->setToolTip(tr("Assistants with full access can save the changes to the open file. The version "
+                                  "from before their first save is kept next to it, with .bak added to the name"));
+    connect(m_aiSaveAction, &QAction::toggled, this,
+            [](bool on) { QSettings().setValue(QStringLiteral("ai/saveFile"), on); });
     ai->addAction(tr("Connect an AI Assistant…"), this, &MainWindow::showAiConnectDialog);
 
     m_aiLabel = new QLabel(this);
@@ -116,6 +124,7 @@ void MainWindow::buildAiMenu()
     McpHost host = baseMcpHost();
     host.name = QStringLiteral("NetDraft");
     host.fileRoot = aiExportFolder();
+    host.saveOpenFile = [this](QString *done) { return saveForAi(done); };
     host.currentPage = [this] { return m_current; };
     host.selection = [this] {
         QStringList ids;
@@ -178,6 +187,32 @@ void MainWindow::setAiServer(bool on)
         m_aiLabel->setText(tr("AI: ready on port %1").arg(m_mcp->port()));
     m_aiLabel->setToolTip(m_mcp->url());
     m_aiLabel->show();
+}
+
+// save_file of the in-app server: only the file already open, never a dialog
+// (the assistant is waiting for the answer). Texts for the assistant: English.
+QString MainWindow::saveForAi(QString *done)
+{
+    if (!m_aiSaveAction->isChecked())
+        return QStringLiteral("Saving is turned off for assistants. The user can save with Ctrl+S, or allow it with "
+                              "AI > Let Assistants Save the Open File.");
+    if (m_path.isEmpty())
+        return QStringLiteral("This drawing has no file yet: ask the user to save it once with Ctrl+S.");
+    QString err;
+    const QString name = QFileInfo(m_path).fileName();
+    const QString backup = m_path + QStringLiteral(".bak");
+    if (m_aiBackup != m_path) {   // first save by an assistant since the user opened or saved it
+        if (!copyFileOver(m_path, backup, &err))
+            return QStringLiteral("Not saved: cannot write the backup copy %1.bak: %2").arg(name, err);
+        m_aiBackup = m_path;
+    }
+    if (!writeDrawing(&err))
+        return QStringLiteral("Not saved: %1").arg(err);
+    statusBar()->showMessage(tr("AI: saved %1").arg(m_path), 5000);
+    *done = QStringLiteral("Saved %1.").arg(name);
+    if (QFileInfo::exists(backup))
+        *done += QStringLiteral(" The version from before the assistant's changes is in %1.bak.").arg(name);
+    return {};
 }
 
 void MainWindow::applyAiChange(const Drawing &d, const McpEngine::Change &change)

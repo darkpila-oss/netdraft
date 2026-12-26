@@ -111,7 +111,7 @@ assistente disegna, documenta e riordina la rete mentre guardi, e ogni modifica 
 Strumenti: `get_overview`, `list_shapes`, `list_items`, `get_item`, `add_device`, `update_device`,
 `connect`, `update_link`, `delete`, `set_note`, `delete_note`, `add_relation`, `remove_relation`,
 `attach`, `add_text`, `update_text`, `add_container`, `add_page`, `auto_layout`, `arrange_labels`, `search`, `inventory`,
-`check_ips`, `render_page`, `export`, e nell'app `get_selection`, `select`.
+`check_ips`, `render_page`, `export`, e nell'app `get_selection`, `select` e `save_file` (solo il file aperto, se lo consenti).
 
 ## Installare
 
@@ -205,7 +205,7 @@ questo formato, nella cartella dati dell'utente.
 
 ## Stato e roadmap
 
-Versione 0.4.3. Le sette fasi del piano (disporre e annotare, forme, connettori, testo e
+Versione 0.5.0. Le sette fasi del piano (disporre e annotare, forme, connettori, testo e
 contenitori, pagine e livelli, dati di rete, librerie e stencil Visio) sono complete, insieme a
 informazioni sugli oggetti, esportazioni, MCP, lingue e manuale. Il dettaglio delle funzioni e
 i limiti noti sono nella [roadmap](docs/ROADMAP.md).

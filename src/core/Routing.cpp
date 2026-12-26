@@ -78,6 +78,17 @@ int dirIndex(const QPointF &d)
 QList<QPointF> routeOrthogonal(const QPointF &a, const QPointF &dirA, const QPointF &b, const QPointF &dirB,
                                const QList<QRectF> &obstacles, qreal stub, qreal margin)
 {
+    // Ports that face each other closer than two stubs: the stubs would pass
+    // each other and the link would loop around the shapes. Meet half way.
+    if (samePoint(dirA, -dirB)) {
+        const QPointF ab = b - a;
+        const qreal gap = QPointF::dotProduct(ab, dirA);
+        const qreal shift = qAbs(ab.x() * dirA.y() - ab.y() * dirA.x());
+        if (gap > 0)
+            stub = std::min(stub, gap / 2);
+        else if (gap > -stub && shift < 0.01)   // shapes (almost) touching: the ports overlap
+            return {a, b};
+    }
     const QPointF s = a + dirA * stub, e = b + dirB * stub;
     auto fallback = [&] {
         QList<QPointF> pts{a, s};

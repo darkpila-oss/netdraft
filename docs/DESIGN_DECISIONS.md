@@ -21,6 +21,7 @@ segnale come *superata* e scrivi quale le sostituisce.
 | 2026-12-19 | Mappa OpenStreetMap facoltativa sotto la pagina; nel file solo le coordinate; in PDF/stampa l'immagine | Andrea | Per le WAN |
 | 2026-12-19 | "I miei gruppi" nel pannello Forme, riempiti trascinando forme da qualsiasi libreria | Andrea | |
 | 2026-12-22 | Niente simulazione di rete in NetDraft; semmai sarà un progetto separato | Andrea | *Supera* la decisione del 2026-12-10 |
+| 2026-12-26 | `save_file` anche nel server MCP dell'app: solo il file già aperto, opzione nel menu AI spenta all'inizio, copia `.bak` prima del primo salvataggio dell'assistente, mai in sola lettura | Andrea | Comodo in uso dal vivo; il rischio è sovrascrivere il file con modifiche non ancora controllate |
 
 ## Tecnica
 
