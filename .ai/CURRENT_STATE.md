@@ -7,7 +7,7 @@
 
 ## In breve
 
-- **Versione**: 0.5.0 (`CMakeLists.txt`), installer ancora da fare. Ultimi installer in `releases/0.4.3/`: Windows
+- **Versione**: 0.5.0 (`CMakeLists.txt`) su `main`. Installer in `releases/0.5.0/`: Windows
   Setup + zip portabile (da ARBORSTONE) e AppImage Linux. Dmg Mac universale da GitHub Actions (macOS 13+).
 - **Repository**: `darkpila-oss/netdraft`, pubblico dal 2026-12-22 con una cronologia che riparte dalla 0.4.2.
   I numeri di PR e i commit citati prima di allora sono dell'archivio privato. Licenza
@@ -18,8 +18,8 @@
   immagini EMF/WMF, libreria di 129 forme, "I miei gruppi", mappa OSM sotto la pagina, forme da
   disegno con riempimento e contorno.
 - **Test**: programmi Qt Test in `tests/` (15 con `test_properties`), tutti verdi su Linux
-  (container cloud, 2026-12-23, 15/15); verdi anche su Windows (ARBORSTONE, 2026-12-23, 15/15, offscreen con i font di sistema, `R-026`).
-- **PR aperte**: nessuna al 2026-12-23.
+  (WSL e container cloud, 2026-12-26, 15/15); verdi anche su Windows (ARBORSTONE, 2026-12-26, 15/15, offscreen con i font di sistema, `R-026`).
+- **PR aperte**: nessuna al 2026-12-26.
 
 ## Ambienti di build
 
@@ -43,7 +43,7 @@ Le ultime 10 al massimo; le più vecchie si tolgono.
 
 | Data | PR / commit | Cosa |
 |---|---|---|
-| 2026-12-26 | PR #4 | Versione 0.5.0. Etichette e linee leggibili tra icone vicine (`R-030`, `R-031`), `delete` via MCP dice cosa ha eliminato (`R-032`), `save_file` nell'app con opzione nel menu AI e copia `.bak` |
+| 2026-12-26 | PR #4 | Release 0.5.0. Etichette e linee leggibili tra icone vicine (`R-030`, `R-031`), `delete` via MCP dice cosa ha eliminato (`R-032`), `save_file` nell'app con opzione nel menu AI e copia `.bak` |
 | 2026-12-23 | PR #3 | Release 0.4.3. Etichette dei dispositivi su più righe, anche dal pannello Proprietà con `Shift+Invio` (issue #2, `R-028`) |
 | 2026-12-22 | 0.4.2 | Pulizia per la pubblicazione: licenze negli installer (`licenses/`), schermate senza marchi, `.vsd` di prova scaricato a parte, Actions in sola lettura |
 | 2026-12-22 | `releases/0.4.1/` | Release 0.4.1: installer Windows, zip portabile e AppImage |
