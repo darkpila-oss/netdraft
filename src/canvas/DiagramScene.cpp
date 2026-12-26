@@ -2181,7 +2181,7 @@ int DiagramScene::arrangeLabels(const QStringList &linkIds)
         if (ifNames)
             texts += l->ifLabelSceneRect(true).width() + l->ifLabelSceneRect(false).width();
         const bool cramped = l->path().length() < texts + 40;
-        const QList<int> outwards = cramped ? QList<int>{12, 24, 36, 48, 60, 76, 92} : QList<int>{};
+        const QList<int> outwards = cramped ? QList<int>{12, 24, 36, 48, 60, 76, 92, 108, 124} : QList<int>{};
         auto outCost = [](int out) { return 45 + out * 0.4; };
         if (!l->labelSceneRect().isEmpty()) {
             Slot s{l, 0, {}};
@@ -2199,7 +2199,11 @@ int DiagramScene::arrangeLabels(const QStringList &linkIds)
                         s.params << QPointF(t, side);
                     }
                 }
-                for (int out : outwards)
+                QList<int> outside = outwards;
+                if (cramped && ifNames && qAbs(l->points().first().x() - l->points()[1].x()) < 0.01)
+                    for (bool fromEnd : {true, false})   // vertical link: past a name beside it
+                        outside << int(std::ceil(l->ifLabelSceneRect(fromEnd).width())) + 6;
+                for (int out : outside)
                     for (int side : {1 + out, -1 - out}) {
                         lab.candidates << LabelCandidate{l->labelRectAt(0.5, side), outCost(out)};
                         s.params << QPointF(0.5, side);
@@ -2238,13 +2242,19 @@ int DiagramScene::arrangeLabels(const QStringList &linkIds)
                         lab.candidates << LabelCandidate{r, along * 0.15 + (side < 0 ? 0.5 : 0) + misleading(r)};
                         s.params << at;
                     }
+                // Placed by the middle of the text, so that it works for any
+                // font and length of the names.
+                const QList<QPointF> &pts = l->points();
+                const QLineF first = fromEnd ? QLineF(pts.first(), pts[1]) : QLineF(pts.last(), pts[pts.size() - 2]);
+                const QSizeF size = l->ifLabelSceneRect(fromEnd).size();
+                const qreal extent = (qAbs(first.dx()) * size.width() + qAbs(first.dy()) * size.height()) / first.length();
                 for (int out : outwards)
-                    for (qreal along : {-60.0, -45.0, -30.0, -15.0, 4.0, 20.0})
+                    for (qreal middle : {-60.0, -45.0, -30.0, -15.0, 0.0, 15.0, 30.0, 45.0, 60.0})
                         for (int side : {1, -1}) {
-                            const QPointF at(along, side * (1 + out));
+                            const QPointF at(middle - extent / 2, side * (1 + out));
                             const QRectF r = l->ifLabelRectAt(fromEnd, at);
                             lab.candidates << LabelCandidate{
-                                r, outCost(out) + qAbs(along + 30) * 0.1 + (side < 0 ? 0.5 : 0) + misleading(r)};
+                                r, outCost(out) + qAbs(middle + 10) * 0.1 + (side < 0 ? 0.5 : 0) + misleading(r)};
                             s.params << at;
                         }
             }

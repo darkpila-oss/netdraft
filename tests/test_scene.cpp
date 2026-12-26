@@ -11,6 +11,7 @@
 #include <QPainter>
 #include <QApplication>
 #include <QGraphicsSceneMouseEvent>
+#include <QScopeGuard>
 #include <QTest>
 #include <QTextDocument>
 #include <QSignalSpy>
@@ -766,8 +767,22 @@ private slots:
 
     // Two devices closer than their interface names: the names leave the line
     // instead of ending under the icons.
+    void arrangeLabelsBetweenCloseDevices_data()
+    {
+        // Fonts differ between platforms: the texts can be much wider.
+        QTest::addColumn<qreal>("points");
+        for (qreal points : {6.0, 8.0, 9.0, 10.0, 12.0, 15.0})
+            QTest::addRow("%g pt", points) << points;
+    }
+
     void arrangeLabelsBetweenCloseDevices()
     {
+        QFETCH(qreal, points);
+        const QFont before = QApplication::font();
+        const auto restore = qScopeGuard([before] { QApplication::setFont(before); });
+        QFont font = before;
+        font.setPointSizeF(points);
+        QApplication::setFont(font);
         for (qreal gap : {15.0, 40.0}) {
             for (bool vertical : {false, true}) {
                 Document doc;
@@ -780,7 +795,7 @@ private slots:
                 doc.nodes << a << b;
                 doc.links << l;
                 scene->loadDocument(doc);
-                QCOMPARE(scene->arrangeLabels(), 1);
+                scene->arrangeLabels();   // small texts may already fit
                 LinkItem *it = scene->linkById("l");
                 const QList<QRectF> texts{it->labelSceneRect(), it->ifLabelSceneRect(true), it->ifLabelSceneRect(false)};
                 for (int i = 0; i < texts.size(); ++i) {
