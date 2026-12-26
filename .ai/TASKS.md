@@ -14,7 +14,7 @@ Stati: `libera` (nessuno la sta facendo) · `in corso` · `in revisione` (PR ape
 
 | ID | Attività | Assegnata a | Branch / PR | Aree | Stato | Aggiornata |
 |---|---|---|---|---|---|---|
-| — | Nessuna al 2026-12-23 | | | | | |
+| T-021 | Feedback di un utente: etichette e linee tra icone vicine (`R-030`, `R-031`), risposta di `delete` (`R-032`), `save_file` nell'app; versione 0.5.0 | Claude, thread "Correggere etichette e salvataggio MCP" | `claude/project-thread-tnpwrm` | `core/Routing`, `core/McpEngine`, `canvas/DiagramScene`, `canvas/LinkItem`, `app/MainWindow*`, `netdraft_it.ts`, manuale | in corso | 2026-12-26 |
 
 ## Libere (da fare)
 
